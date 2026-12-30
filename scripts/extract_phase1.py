@@ -1072,7 +1072,7 @@ class Finding:
     number: int  # as COA numbers it
     numbered: str  # "Word list" or "typed"
     index: int  # paragraph index in the report
-    text: str  # the opening paragraph, word for word, without a typed number
+    text: str  # the opening paragraph (joined if COA split its sentence), word for word, without a typed number
 
 
 def part2_range(rep: Report) -> tuple[int, int] | None:
@@ -1154,6 +1154,14 @@ def findings(rep: Report) -> tuple[list[Finding], list[int]]:
     out = []
     for v, how, i, _ in chain:
         t = flat(rep.paragraphs[i])
+        # COA sometimes breaks the sentence in two with a stray paragraph mark (Maramag CY 2022,
+        # observation 7): text ending in a comma goes on in the next paragraph if that one opens
+        # in lower case and isn't a list item.
+        for j in range(i + 1, b):
+            more = flat(rep.paragraphs[j])
+            if not t.endswith(",") or not more[:1].islower() or rep.info[j].label or rep.info[j].in_table:
+                break
+            t = f"{t} {more}"
         out.append(Finding(v, how, i, TYPED_NUMBER.sub("", t, count=1) if how == "typed" else t))
     after: list[int] = []
     if out:
@@ -2804,6 +2812,13 @@ def main() -> int:
     # correction_note says why. The checks above stay on the printed figures, so COA's
     # error remains visible in checks.csv.
     for c in corrections:
+        if c["figure"].startswith("finding_"):
+            # A quote we had wrong, not COA: the row records our fix, and changes nothing here.
+            row = next((r for r in finding_rows if (r["year"], r["lgu_slug"], str(r["number"]))
+                        == (c["year"], c["lgu_slug"], c["figure"].removeprefix("finding_"))), None)
+            if row is None or not row["observation"].endswith(c["printed"]):
+                raise SystemExit(f"correction no longer matches the report: {c}")
+            continue
         if c["figure"].startswith("obligations_"):
             # Obligations the statement prints wrong, as the same report's Status of
             # Appropriations, Allotments and Obligations shows (Kitaotao CY 2024 prints the final

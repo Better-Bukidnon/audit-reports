@@ -166,7 +166,7 @@ Four CSVs in `data/phase1/` are kept by hand. The script reads them and never wr
 
 | File | Holds |
 | --- | --- |
-| `corrections.csv` | Figures COA printed wrong, where the same report shows the right one |
+| `corrections.csv` | Figures COA printed wrong, where the same report shows the right one, and quotes we had wrong (`finding_<number>`) |
 | `errata.csv` | What COA's errata sheets correct |
 | `appendix-notes.csv` | A note for each fund where a budget appendix and the statement disagree |
 | `pdf-reports.csv` | Valencia CY 2023, read by hand from its PDF |

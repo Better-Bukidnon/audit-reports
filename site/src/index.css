@@ -89,6 +89,11 @@
 }
 
 @layer base {
+  /* The page behind an open notice doesn't scroll. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     background: var(--color-paper);
     color: var(--color-ink);

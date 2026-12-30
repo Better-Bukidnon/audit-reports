@@ -255,6 +255,9 @@ Surveyed in all 69 reports on 2026-11-07, before the rule was decided.
    the checks.
 4. The last finding needs a recommendation of its own before Part II ends; a numbered note
    after it has none.
+5. The quote is the finding's opening paragraph. If that ends in a comma and the next one opens
+   in lower case, COA split the sentence, and the two are joined. Only Maramag CY 2022's
+   finding 7 does this; its quote was cut off until 2026-12-30.
 
 The script works out Word's list numbers itself, from the file's numbering definitions, the
 way Word does. On 2026-11-07 they were checked against Word with
@@ -778,6 +781,11 @@ the appendix's, and `correction_note` says why. The checks on the statement stay
 prints. A correction row for obligations is named `obligations_<fund>`
 (`obligations_general_fund`), and the script checks that the corrected figure sits in the
 report beside the same final budget.
+
+A mistake of ours in a quote goes in the same list, so that nothing changes silently. Its row is
+named `finding_<number>`, the note says the mistake was ours, and the script checks that the
+quote ends with the text in `printed`. So far there is one: Maramag CY 2022, finding 7
+(2026-12-30).
 
 Where a count's words and figure disagree, the row holds the figure until a correction
 says which is right; there is a correction for each one.
