@@ -181,7 +181,7 @@ For CY 2022–2025 a good run prints this, then one line per failed check:
 
 ```
 92 verdicts: {'qualified': 91, 'disclaimer': 1}
-460 figures, 92 past-recommendation rows, 1299 findings in 92 reports, 92 disallowance rows (404 table rows), 177 appropriation rows (3538 table rows), 3720 checks, 104 failed
+460 figures, 92 past-recommendation rows, 1299 findings in 92 reports, 92 disallowance rows (404 table rows), 177 appropriation rows (3538 table rows), 3740 checks, 104 failed
   FAIL 2022 cabanglasan: past recommendations: our count of the Part III status column agrees - ...
 ```
 

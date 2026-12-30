@@ -195,6 +195,7 @@ function yearRecord(slug, year) {
   const items = (findings.get(k) ?? []).map((r) => ({
     number: r.number,
     text: r.observation,
+    pageAbout: num(r.page_about, `${k} finding ${r.number} page`),
     more: continuation(more.filter((l) => l.section === 'finding' && l.number === r.number)),
     source: source(r),
   }));

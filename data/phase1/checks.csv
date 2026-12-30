@@ -15,6 +15,7 @@ year,lgu_slug,check,result,detail
 2022,baungon,past recommendations: executive summary words match numerals,pass,all agree
 2022,baungon,past recommendations: Part III table agrees,n/a,no table by year of report
 2022,baungon,past recommendations: our count of the Part III status column agrees,pass,"status column: {'fully_implemented': 14, 'partially_implemented': 14, 'not_implemented': 7}; Part III: 14 of 35 fully implemented"
+2022,baungon,findings: page counts agree with the table of contents,pass,"Compliance Audit: COA p. 55, counted 55"
 2022,baungon,findings found,pass,"13, numbered 1-13"
 2022,baungon,findings: COA's numbers run 1 to N,pass,1-13
 2022,baungon,findings: Part II's pages in the table of contents,pass,49-95
@@ -372,6 +373,7 @@ year,lgu_slug,check,result,detail
 2022,kitaotao,past recommendations: executive summary words match numerals,pass,all agree
 2022,kitaotao,past recommendations: Part III table agrees,n/a,no table by year of report
 2022,kitaotao,past recommendations: our count of the Part III status column agrees,pass,"status column: {'fully_implemented': 3, 'partially_implemented': 9, 'not_implemented': 4}; Part III: 3 of 16 fully implemented"
+2022,kitaotao,findings: page counts agree with the table of contents,pass,"Compliance Audit: COA p. 47, counted 47; COVID-19 Audit: COA p. 84, counted 83"
 2022,kitaotao,findings found,pass,"15, numbered 1-15"
 2022,kitaotao,findings: COA's numbers run 1 to N,pass,1-15
 2022,kitaotao,findings: Part II's pages in the table of contents,pass,38-92
@@ -480,6 +482,7 @@ year,lgu_slug,check,result,detail
 2022,malaybalay,past recommendations: executive summary words match numerals,pass,all agree
 2022,malaybalay,past recommendations: Part III table agrees,n/a,no table by year of report
 2022,malaybalay,past recommendations: our count of the Part III status column agrees,pass,"status column: {'fully_implemented': 9, 'partially_implemented': 16, 'not_implemented': 1}; Part III: 9 of 26 fully implemented"
+2022,malaybalay,findings: page counts agree with the table of contents,pass,"Compliance Audit: COA p. 110, counted 110; Other Matters: COA p. 183, counted 181"
 2022,malaybalay,findings found,pass,"18, numbered 1-18"
 2022,malaybalay,findings: COA's numbers run 1 to N,pass,1-18; then 19-24 on paragraphs without a recommendation
 2022,malaybalay,findings: Part II's pages in the table of contents,pass,61-184
@@ -588,6 +591,7 @@ year,lgu_slug,check,result,detail
 2022,maramag,past recommendations: executive summary words match numerals,pass,all agree
 2022,maramag,past recommendations: Part III table agrees,n/a,no table by year of report
 2022,maramag,past recommendations: our count of the Part III status column agrees,pass,"status column: {'fully_implemented': 17, 'not_implemented': 2, 'partially_implemented': 5}; Part III: 17 of 24 fully implemented"
+2022,maramag,findings: page counts agree with the table of contents,pass,"Covid-19 Transactions Others: COA p. 95, counted 94"
 2022,maramag,findings found,pass,"14, numbered 1-14"
 2022,maramag,findings: COA's numbers run 1 to N,pass,1-14
 2022,maramag,findings: Part II's pages in the table of contents,pass,55-96
@@ -659,6 +663,7 @@ year,lgu_slug,check,result,detail
 2022,quezon,past recommendations: executive summary words match numerals,pass,all agree
 2022,quezon,past recommendations: Part III table agrees,n/a,no table by year of report
 2022,quezon,past recommendations: our count of the Part III status column agrees,pass,"status column: {'partially_implemented': 7, 'fully_implemented': 8}; Part III: 8 of 15 fully implemented"
+2022,quezon,findings: page counts agree with the table of contents,pass,"Compliance Audit: COA p. 80, counted 79"
 2022,quezon,findings found,pass,"14, numbered 1-14"
 2022,quezon,findings: COA's numbers run 1 to N,pass,1-14
 2022,quezon,findings: Part II's pages in the table of contents,pass,65-115
@@ -695,6 +700,7 @@ year,lgu_slug,check,result,detail
 2022,san-fernando,past recommendations: executive summary words match numerals,pass,all agree
 2022,san-fernando,past recommendations: Part III table agrees,n/a,no table by year of report
 2022,san-fernando,past recommendations: our count of the Part III status column agrees,pass,"status column: {'reiterated': 2, 'partially_implemented': 6, 'not_implemented': 1, 'fully_implemented': 9}; Part III: 9 of 15 fully implemented"
+2022,san-fernando,findings: page counts agree with the table of contents,pass,"Compliance Audit: COA p. 51, counted 51"
 2022,san-fernando,findings found,pass,"15, numbered 1-15"
 2022,san-fernando,findings: COA's numbers run 1 to N,pass,1-15
 2022,san-fernando,findings: Part II's pages in the table of contents,pass,35-80
@@ -1305,6 +1311,7 @@ year,lgu_slug,check,result,detail
 2023,malaybalay,past recommendations: executive summary words match numerals,pass,all agree
 2023,malaybalay,past recommendations: Part III table agrees,pass,table: 47 of 95; Part III: 47 of 95 fully implemented
 2023,malaybalay,past recommendations: our count of the Part III status column agrees,pass,"status column: {'reiterated': 7, 'fully_implemented': 47, 'not_implemented': 48}; Part III: 47 of 95 fully implemented"
+2022,malaybalay,findings: page counts agree with the next report's,pass,"COA's/counted: 61/61, 62/62, 72/72, 80/81, 86/87, 93/93, 103/102, 110/110, 115/115, 122/122, 130/128, 134/132, 140/138, 143/141, 155/153, 161/159, 171/169, 177/175"
 2023,malaybalay,findings found,pass,"17, numbered 1-17"
 2023,malaybalay,findings: COA's numbers run 1 to N,pass,1-17; then 18-23 on paragraphs without a recommendation
 2023,malaybalay,findings: Part II's pages in the table of contents,pass,57-153
@@ -1340,6 +1347,7 @@ year,lgu_slug,check,result,detail
 2023,malitbog,past recommendations: executive summary words match numerals,pass,all agree
 2023,malitbog,past recommendations: Part III table agrees,n/a,no table by year of report
 2023,malitbog,past recommendations: our count of the Part III status column agrees,pass,"status column: {'fully_implemented': 19, 'for_implementation': 8}; Part III: 19 of 27 fully implemented"
+2023,malitbog,findings: page counts agree with the table of contents,pass,"Other Areas: COA p. 60, counted 58"
 2023,malitbog,findings found,pass,"14, numbered 1-14"
 2023,malitbog,findings: COA's numbers run 1 to N,pass,1-14
 2023,malitbog,findings: Part II's pages in the table of contents,pass,37-84
@@ -1520,6 +1528,7 @@ year,lgu_slug,check,result,detail
 2023,san-fernando,past recommendations: executive summary words match numerals,pass,all agree
 2023,san-fernando,past recommendations: Part III table agrees,n/a,no table by year of report
 2023,san-fernando,past recommendations: our count of the Part III status column agrees,n/a,status column not read
+2023,san-fernando,findings: page counts agree with the table of contents,pass,"Compliance Audit: COA p. 65, counted 66"
 2023,san-fernando,findings found,pass,"24, numbered 1-24"
 2023,san-fernando,findings: COA's numbers run 1 to N,pass,1-24
 2023,san-fernando,findings: Part II's pages in the table of contents,pass,37-109
@@ -1591,6 +1600,7 @@ year,lgu_slug,check,result,detail
 2023,talakag,past recommendations: executive summary words match numerals,pass,all agree
 2023,talakag,past recommendations: Part III table agrees,n/a,no table by year of report
 2023,talakag,past recommendations: our count of the Part III status column agrees,pass,"status column: {'fully_implemented': 14, 'for_implementation': 18}; Part III: 14 of 32 fully implemented"
+2023,talakag,findings: page counts agree with the table of contents,pass,"Other Areas: COA p. 60, counted 61"
 2023,talakag,findings found,pass,"16, numbered 1-16"
 2023,talakag,findings: COA's numbers run 1 to N,pass,1-16
 2023,talakag,findings: Part II's pages in the table of contents,pass,34-97
@@ -1769,6 +1779,7 @@ year,lgu_slug,check,result,detail
 2024,dangcagan,past recommendations: executive summary words match numerals,pass,all agree
 2024,dangcagan,past recommendations: Part III table agrees,n/a,no table by year of report
 2024,dangcagan,past recommendations: our count of the Part III status column agrees,pass,status column: {'fully_implemented': 15}; Part III: 15 of 35 fully implemented
+2024,dangcagan,findings: page counts agree with the table of contents,pass,"Other Financial Related Areas: COA p. 106, counted 107"
 2024,dangcagan,findings found,pass,"15, numbered 1-15"
 2024,dangcagan,findings: COA's numbers run 1 to N,pass,1-15
 2024,dangcagan,findings: Part II's pages in the table of contents,pass,48-126
@@ -1804,6 +1815,7 @@ year,lgu_slug,check,result,detail
 2024,don-carlos,past recommendations: executive summary agrees with Part III,n/a,no total in the executive summary
 2024,don-carlos,past recommendations: Part III table agrees,n/a,no table by year of report
 2024,don-carlos,past recommendations: our count of the Part III status column agrees,pass,"status column: {'for_implementation': 8, 'fully_implemented': 7}; Part III: 7 of 15 fully implemented"
+2024,don-carlos,findings: page counts agree with the table of contents,pass,"Other Financial and /or Compliance Related Issues: COA p. 61, counted 58; Evaluation of Other Audit Areas: COA p. 79, counted 77"
 2024,don-carlos,findings found,pass,"10, numbered 1-10"
 2024,don-carlos,findings: COA's numbers run 1 to N,pass,1-10
 2024,don-carlos,findings: Part II's pages in the table of contents,pass,27-80
@@ -2124,6 +2136,7 @@ year,lgu_slug,check,result,detail
 2024,malitbog,past recommendations: executive summary agrees with Part III,n/a,no total in the executive summary
 2024,malitbog,past recommendations: Part III table agrees,n/a,no table by year of report
 2024,malitbog,past recommendations: our count of the Part III status column agrees,pass,"status column: {'for_implementation': 8, 'fully_implemented': 11}; Part III: 11 of 19 fully implemented"
+2024,malitbog,findings: page counts agree with the table of contents,pass,"Other Financial Related Issues: COA p. 59, counted 59"
 2024,malitbog,findings found,pass,"14, numbered 1-14"
 2024,malitbog,findings: COA's numbers run 1 to N,pass,1-14
 2024,malitbog,findings: Part II's pages in the table of contents,pass,37-110
@@ -2196,6 +2209,7 @@ year,lgu_slug,check,result,detail
 2024,maramag,past recommendations: executive summary words match numerals,pass,all agree
 2024,maramag,past recommendations: Part III table agrees,n/a,no table by year of report
 2024,maramag,past recommendations: our count of the Part III status column agrees,FAIL,"status column: {'fully_implemented': 16, 'for_implementation': 6}; Part III: 17 of 23 fully implemented"
+2024,maramag,findings: page counts agree with the table of contents,pass,"Other Financial Related Audit Issues: COA p. 109, counted 106"
 2024,maramag,findings found,pass,"14, numbered 1-14"
 2024,maramag,findings: COA's numbers run 1 to N,pass,1-14
 2024,maramag,findings: Part II's pages in the table of contents,pass,56-110
@@ -2268,6 +2282,7 @@ year,lgu_slug,check,result,detail
 2024,quezon,past recommendations: executive summary words match numerals,pass,all agree
 2024,quezon,past recommendations: Part III table agrees,n/a,no table by year of report
 2024,quezon,past recommendations: our count of the Part III status column agrees,pass,"status column: {'fully_implemented': 8, 'for_implementation': 11, 'reiterated': 6}; Part III: 8 of 19 fully implemented"
+2024,quezon,findings: page counts agree with the table of contents,pass,"Other Financial Related Issues: COA p. 90, counted 89"
 2024,quezon,findings found,pass,"11, numbered 1-11"
 2024,quezon,findings: COA's numbers run 1 to N,pass,1-11
 2024,quezon,findings: Part II's pages in the table of contents,pass,68-130
@@ -2375,6 +2390,7 @@ year,lgu_slug,check,result,detail
 2024,talakag,past recommendations: executive summary agrees with Part III,n/a,no total in the executive summary
 2024,talakag,past recommendations: Part III table agrees,n/a,no table by year of report
 2024,talakag,past recommendations: our count of the Part III status column agrees,pass,"status column: {'fully_implemented': 7, 'for_implementation': 22}; Part III: 7 of 29 fully implemented"
+2024,talakag,findings: page counts agree with the table of contents,pass,"Other Financial Related Issues: COA p. 59, counted 57"
 2024,talakag,findings found,pass,"15, numbered 1-15"
 2024,talakag,findings: COA's numbers run 1 to N,pass,1-15
 2024,talakag,findings: Part II's pages in the table of contents,pass,33-104
@@ -2626,6 +2642,7 @@ year,lgu_slug,check,result,detail
 2025,don-carlos,past recommendations: executive summary words match numerals,pass,all agree
 2025,don-carlos,past recommendations: Part III table agrees,n/a,no table by year of report
 2025,don-carlos,past recommendations: our count of the Part III status column agrees,FAIL,"status column: {'for_implementation': 20, 'fully_implemented': 13}; Part III: 44 of 64 fully implemented"
+2025,don-carlos,findings: page counts agree with the table of contents,pass,"Other Financial and /or Compliance Related Issues: COA p. 51, counted 51; Evaluation of Other Audit Areas: COA p. 91, counted 90; Summary of Notice of Suspension, Notice of Disallowance and Notice of Charge: COA p. 92, counted 91"
 2025,don-carlos,findings found,pass,"11, numbered 1-11"
 2025,don-carlos,findings: COA's numbers run 1 to N,pass,1-11
 2025,don-carlos,findings: Part II's pages in the table of contents,pass,29-93
@@ -2878,6 +2895,7 @@ year,lgu_slug,check,result,detail
 2025,libona,past recommendations: executive summary words match numerals,pass,all agree
 2025,libona,past recommendations: Part III table agrees,pass,table: 13 of 29; Part III: 13 of 29 fully implemented
 2025,libona,past recommendations: our count of the Part III status column agrees,pass,"status column: {'not_implemented': 16, 'reiterated': 3, 'fully_implemented': 13}; Part III: 13 of 29 fully implemented"
+2025,libona,findings: page counts agree with the table of contents,pass,"Compliance in Relation to Financial Audit: COA p. 83, counted 82"
 2025,libona,findings found,pass,"7, numbered 1-7"
 2025,libona,findings: COA's numbers run 1 to N,pass,1-7; then 8-21 on paragraphs without a recommendation
 2025,libona,findings: Part II's pages in the table of contents,pass,71-100
@@ -2949,6 +2967,7 @@ year,lgu_slug,check,result,detail
 2025,malitbog,past recommendations: executive summary words match numerals,pass,all agree
 2025,malitbog,past recommendations: Part III table agrees,n/a,no table by year of report
 2025,malitbog,past recommendations: our count of the Part III status column agrees,pass,"status column: {'fully_implemented': 47, 'for_implementation': 25}; Part III: 47 of 72 fully implemented"
+2025,malitbog,findings: page counts agree with the table of contents,pass,"Other Financial Related Issues: COA p. 61, counted 61"
 2025,malitbog,findings found,pass,"14, numbered 1-14"
 2025,malitbog,findings: COA's numbers run 1 to N,pass,1-14
 2025,malitbog,findings: Part II's pages in the table of contents,pass,40-108
@@ -2985,6 +3004,7 @@ year,lgu_slug,check,result,detail
 2025,manolo-fortich,past recommendations: executive summary words match numerals,pass,all agree
 2025,manolo-fortich,past recommendations: Part III table agrees,FAIL,table: 32 of 61; Part III: 17 of 68 fully implemented
 2025,manolo-fortich,past recommendations: our count of the Part III status column agrees,FAIL,"status column: {'fully_implemented': 32, 'not_implemented': 29, 'reiterated': 12}; Part III: 17 of 68 fully implemented"
+2025,manolo-fortich,findings: page counts agree with the table of contents,pass,"Compliance in Relation to Financial Audit: COA p. 60, counted 61"
 2025,manolo-fortich,findings found,pass,"8, numbered 1-8"
 2025,manolo-fortich,findings: COA's numbers run 1 to N,pass,1-8; then 9-26 on paragraphs without a recommendation
 2025,manolo-fortich,findings: Part II's pages in the table of contents,pass,44-72

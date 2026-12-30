@@ -93,6 +93,8 @@ const en = {
   pageOne: 'p. {p}',
   pageMany: 'pp. {p}',
   pagePdf: 'PDF p. {p}',
+  pageAbout: 'around p. {p}',
+  pageWithin: 'within pp. {p}',
   sourceTitle: "COA's page for this file, on coa.gov.ph",
   reportError: 'Report an error',
   reportErrorSubject: 'Audit Reports: error in {name} CY {year}, {what}',
@@ -162,6 +164,10 @@ const en = {
   findingsNumberedAfter:
     "COA goes on to number {numbers} on notes with no recommendation, such as taxes remitted. Those aren't findings, so they aren't counted.",
   findingNo: 'Observation {n}',
+  findingsPagesAbout:
+    "“Around p.” is our own count, from the page breaks saved in COA's Word file. Wherever COA gives a page to check it against, the count is within 3 pages. To find an observation, open the report and search for its first words.",
+  findingsPagesWithin:
+    "We couldn't reliably count the pages in this report's Word file, so each observation gives the pages of Part II as a whole. To find one, open the report and search for its first words.",
   secRecs: 'Past recommendations',
   recsHeadline: '{fully} of {total} fully implemented',
   recs_partially: 'Partially implemented',
@@ -258,7 +264,7 @@ const en = {
     "The share obligated is our arithmetic: obligations divided by the final budget. Money not obligated isn't necessarily saved or wasted. Depending on the appropriation, it can lapse, revert, or carry over to the next year.",
   aboutSourcesH: 'Where every figure comes from',
   aboutSourcesP1:
-    "Every figure and quote comes from COA's report and links to it, with the part and item it sits in, and the page where COA's table of contents gives one. Findings, opinions and COA's notes are quoted in COA's words, not ours.",
+    "Every figure and quote comes from COA's report and links to it, with the part and item it sits in, and the page where COA's table of contents gives one. An “around p.” page on a finding is our own count. Findings, opinions and COA's notes are quoted in COA's words, not ours.",
   aboutSourcesP2:
     'Where a report itself shows that a figure it prints is wrong (its own subtotals, sentence, table or appendix), we show the corrected figure with a note, and list the correction on the Data and corrections page.',
   aboutLeaveOutH: 'What we leave out',
@@ -421,6 +427,8 @@ const fil: Strings = {
   pageOne: 'p. {p}',
   pageMany: 'pp. {p}',
   pagePdf: 'PDF p. {p}',
+  pageAbout: 'bandang p. {p}',
+  pageWithin: 'nasa pp. {p}',
   sourceTitle: 'Ang pahina ng COA para sa file na ito, sa coa.gov.ph',
   reportError: 'Mag-ulat ng mali',
   reportErrorSubject: 'Audit Reports: mali sa {name} CY {year}, {what}',
@@ -488,6 +496,10 @@ const fil: Strings = {
   findingsNumberedAfter:
     'Nilalagyan pa ng COA ng numerong {numbers} ang mga talang walang rekomendasyon, gaya ng mga buwis na nai-remit. Hindi ito mga natuklasan, kaya hindi binibilang.',
   findingNo: 'Obserbasyon {n}',
+  findingsPagesAbout:
+    'Ang “bandang p.” ay sarili naming bilang, mula sa mga hati ng pahina na naka-save sa Word file ng COA. Saanman may ibinibigay na pahina ang COA na mapaghahambingan, hindi lalampas sa 3 pahina ang layo ng bilang. Para mahanap ang obserbasyon, buksan ang ulat at hanapin ang mga unang salita nito.',
+  findingsPagesWithin:
+    'Hindi namin mabilang nang maaasahan ang mga pahina sa Word file ng ulat na ito, kaya ang mga pahina ng buong Part II ang ibinibigay sa bawat obserbasyon. Para mahanap ang isa, buksan ang ulat at hanapin ang mga unang salita nito.',
   secRecs: 'Mga nakaraang rekomendasyon',
   recsHeadline: '{fully} sa {total} ang ganap na naipatupad',
   recs_partially: 'Bahagyang naipatupad',
@@ -586,7 +598,7 @@ const fil: Strings = {
     'Ang bahaging na-obliga ay aming kuwenta: obligasyon na hinati sa huling badyet. Ang perang hindi na-obliga ay hindi nangangahulugang natipid o nasayang. Depende sa appropriation, maaari itong mag-lapse, bumalik, o madala sa susunod na taon.',
   aboutSourcesH: 'Saan galing ang bawat halaga',
   aboutSourcesP1:
-    'Bawat halaga at sipi ay galing sa ulat ng COA at may link dito, kasama ang part at item kung saan ito nakalagay, at ang pahina kung saan ito ibinibigay ng talaan ng nilalaman ng COA. Ang mga natuklasan, opinyon at tala ng COA ay sinipi sa mga salita ng COA, hindi sa amin.',
+    'Bawat halaga at sipi ay galing sa ulat ng COA at may link dito, kasama ang part at item kung saan ito nakalagay, at ang pahina kung saan ito ibinibigay ng talaan ng nilalaman ng COA. Ang pahinang may “bandang p.” sa isang natuklasan ay sarili naming bilang. Ang mga natuklasan, opinyon at tala ng COA ay sinipi sa mga salita ng COA, hindi sa amin.',
   aboutSourcesP2:
     'Kung ang ulat mismo ang nagpapakitang mali ang isang halagang nakalimbag dito (sa sarili nitong subtotal, pangungusap, talahanayan o appendix), ipinapakita namin ang iwinastong halaga na may paalala, at inililista ang pagwawasto sa pahinang Datos at mga pagwawasto.',
   aboutLeaveOutH: 'Ang hindi namin isinasama',
@@ -745,6 +757,8 @@ const ceb: Strings = {
   pageOne: 'p. {p}',
   pageMany: 'pp. {p}',
   pagePdf: 'PDF p. {p}',
+  pageAbout: 'duol sa p. {p}',
+  pageWithin: 'anaa sa pp. {p}',
   sourceTitle: 'Ang panid sa COA para niini nga file, sa coa.gov.ph',
   reportError: 'I-report ang sayop',
   reportErrorSubject: 'Audit Reports: sayop sa {name} CY {year}, {what}',
@@ -812,6 +826,10 @@ const ceb: Strings = {
   findingsNumberedAfter:
     'Gibutangan pa sa COA og numero nga {numbers} ang mga nota nga walay rekomendasyon, sama sa mga buhis nga na-remit. Dili kini mga nakit-an, busa wala giihap.',
   findingNo: 'Obserbasyon {n}',
+  findingsPagesAbout:
+    'Ang “duol sa p.” kaugalingon namong ihap, gikan sa mga putol sa panid nga na-save sa Word file sa COA. Bisan asa nga naghatag ang COA og panid nga ikatandi, dili molapas sa 3 ka panid ang kalay-on sa ihap. Aron makita ang obserbasyon, ablihi ang report ug pangitaa ang unang mga pulong niini.',
+  findingsPagesWithin:
+    'Dili namo maihap nga kasaligan ang mga panid sa Word file niini nga report, busa ang mga panid sa tibuok Part II ang gihatag sa matag obserbasyon. Aron makita ang usa, ablihi ang report ug pangitaa ang unang mga pulong niini.',
   secRecs: 'Mga miaging rekomendasyon',
   recsHeadline: '{fully} sa {total} ang hingpit nga natuman',
   recs_partially: 'Bahin lang ang natuman',
@@ -909,7 +927,7 @@ const ceb: Strings = {
     'Ang bahin nga na-obliga among kuwenta: obligasyon nga gibahin sa kataposang badyet. Ang kuwarta nga wala ma-obliga dili kinahanglan nga natipigan o nausik. Depende sa appropriation, mahimo kining ma-lapse, mobalik, o madala sa sunod nga tuig.',
   aboutSourcesH: 'Asa gikan ang matag numero',
   aboutSourcesP1:
-    'Ang matag numero ug kinutlo gikan sa report sa COA ug adunay link niini, uban ang part ug item diin kini nahimutang, ug ang panid diin kini gihatag sa talaan sa sulod sa COA. Ang mga nakit-an, opinyon ug nota sa COA gikutlo sa mga pulong sa COA, dili sa amoa.',
+    'Ang matag numero ug kinutlo gikan sa report sa COA ug adunay link niini, uban ang part ug item diin kini nahimutang, ug ang panid diin kini gihatag sa talaan sa sulod sa COA. Ang panid nga adunay “duol sa p.” sa usa ka nakit-an kaugalingon namong ihap. Ang mga nakit-an, opinyon ug nota sa COA gikutlo sa mga pulong sa COA, dili sa amoa.',
   aboutSourcesP2:
     'Kung ang report mismo ang nagpakita nga sayop ang usa ka numero nga naimprinta niini (sa kaugalingong subtotal, pulong, talaan o appendix niini), among ipakita ang gitul-id nga numero uban ang pahinumdom, ug ilista ang pagtul-id sa panid nga Datos ug mga pagtul-id.',
   aboutLeaveOutH: 'Ang wala namo iapil',
