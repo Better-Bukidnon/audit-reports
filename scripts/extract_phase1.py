@@ -44,7 +44,8 @@ amounts against the PDF's text that scripts/pdf_pages.py saves.
 A printed figure that the same report shows is wrong (its own subtotals, sentence, table or
 appendix) is corrected through
 data/phase1/corrections.csv, never by hand in the output (see docs/phase1-data.md). COA's
-errata sheets are applied from data/phase1/errata.csv.
+errata sheets are applied from data/phase1/errata.csv. Where another figure of COA's could be
+mistaken for our error, data/phase1/figure-notes.csv says why ours differs.
 
 Where each record comes from follows plan D7: the part and item, plus the page from the
 report's own table of contents. Amounts are kept exactly as printed (data rule 4), with a
@@ -357,8 +358,8 @@ def label_of(row: list[str]) -> str:
 AMOUNTISH = re.compile(r"^(?:P|₱)?\(?(?:P|₱)?\d{1,3}(?:,\d{1,3})+(?:\.\d*)?\)?$")
 
 
-def first_amount(row: list[str]) -> tuple[str, Decimal] | None:
-    """The first amount after the label: statements print the current year first.
+def year_amounts(row: list[str]) -> list[tuple[str, Decimal]]:
+    """The amounts after the label, one per year column: statements print the current year first.
 
     Stops at the first amount-like cell even when it is malformed, so a typo in the
     current-year column can never fall through to the prior year's figure. The value is
@@ -376,15 +377,18 @@ def first_amount(row: list[str]) -> tuple[str, Decimal] | None:
     # A dash before two amounts sits in the Note column (Maramag does this), not a year column.
     if len(values) >= 3 and values[0][1] in ("-", "–"):
         values = values[1:]
-    if not values:
-        return None
-    printed, cell = values[0]
-    if cell in ("-", "–"):
-        return printed, Decimal(0)  # kept as printed; the balance check flags a dash total
-    v = parse_amount(cell)
-    if v is None:  # malformed: keep the digits it shows
-        v = Decimal(re.sub(r"[^\d.]", "", cell)) * (-1 if "(" in cell else 1)
-    return printed, v
+    out = []
+    for printed, cell in values:
+        v = Decimal(0) if cell in ("-", "–") else parse_amount(cell)  # a dash: the balance check flags a dash total
+        if v is None:  # malformed: keep the digits it shows
+            v = Decimal(re.sub(r"[^\d.]", "", cell) or 0) * (-1 if "(" in cell else 1)
+        out.append((printed, v))
+    return out
+
+
+def first_amount(row: list[str]) -> tuple[str, Decimal] | None:
+    """The current year's amount."""
+    return next(iter(year_amounts(row)), None)
 
 
 # ---------------------------------------------------------------------------- table of contents
@@ -583,7 +587,7 @@ def figures(rep: Report) -> tuple[list[dict], list[str], dict[str, Decimal]]:
                         if rx.match(lab):
                             amt = first_amount(r)
                             if amt:
-                                hit = (printed_label(r), amt, t.index)
+                                hit = (printed_label(r), amt, t.index, year_amounts(r)[1:2])
                                 break
                     if hit:
                         break
@@ -592,9 +596,10 @@ def figures(rep: Report) -> tuple[list[dict], list[str], dict[str, Decimal]]:
             if not hit:
                 notes.append(f"{title}: {fig} not found")
                 continue
-            lab, (printed, value), tidx = hit
+            lab, (printed, value), tidx, last_year = hit
             rows_out.append({"figure": fig, "label_as_printed": lab, "amount_as_printed": printed,
-                             "amount": f"{value:.2f}", "statement": title, "word_table": tidx})
+                             "amount": f"{value:.2f}", "statement": title, "word_table": tidx,
+                             "last_year": last_year[0] if last_year else None})
         for t in tables:
             for r in t.rows:
                 if "FROM CURRENT OPERATION" in label_of(r) and "surplus_current_operation" not in extras:
@@ -2656,6 +2661,7 @@ def main() -> int:
     errata = read_csv(OUT / "errata.csv")
     corrections = read_csv(OUT / "corrections.csv")
     appendix_notes = read_csv(OUT / "appendix-notes.csv")
+    figure_notes = read_csv(OUT / "figure-notes.csv")
     appendix_read: dict[tuple[str, str, str], str] = {}  # (year, lgu, fund) -> the appendix check's detail
     # The paragraphs of each report with a corrected obligations figure, to find its source in.
     budget_sources = {(c["year"], c["lgu_slug"]): [] for c in corrections if c["figure"].startswith("obligations_")}
@@ -2970,6 +2976,41 @@ def main() -> int:
             raise SystemExit(f"appendix note no longer matches the report: {n} (read: {read!r})")
         row["note"] = " ".join(x for x in (row.get("note", ""), n["note"]) if x)
 
+    # Figures across reports: each statement prints last year's figures beside this year's, and
+    # they should be the ones the report before printed (a check only: we show each year's figures
+    # from its own report). It runs on the figures as corrected, so a typo COA dropped in its next
+    # report isn't counted.
+    by_figure = {(r["year"], r["lgu_slug"], r["figure"]): r for r in figure_rows}
+    for (year, lgu, figure), row in sorted(by_figure.items()):
+        nxt = by_figure.get((str(int(year) + 1), lgu, figure))
+        if nxt is None:
+            continue
+        name, last = f"next report gives the same figure: {figure}", nxt.get("last_year")
+        if last is None:
+            check(year, lgu, name, None, "the next report is a PDF, read by hand" if nxt.get("record") else
+                  "the next report's statement has no figure for this year")
+            continue
+        check(year, lgu, name, last[1] == Decimal(row["amount"]),
+              f"CY {year} report {row['amount_as_printed']}, CY {nxt['year']} report {last[0]}")
+
+    # Figure notes (data/phase1/figure-notes.csv): where COA itself prints another figure for the
+    # same thing, in its next report or in the same one, a note on the site says why ours differs.
+    # The script stops if the report no longer reads the figure the note cites.
+    for n in figure_notes:
+        if n["figure"] == "prior_recommendations_total":
+            row = next((r for r in prior_rows if (r["year"], r["lgu_slug"]) == (n["year"], n["lgu_slug"])), None)
+            fits = row is not None and n["given_in"] == n["year"] and f"({n['other_amount']})" in row["quote"]
+        else:
+            row = by_figure.get((n["year"], n["lgu_slug"], n["figure"]))
+            other = by_figure.get((n["given_in"], n["lgu_slug"], n["figure"]), {}).get("last_year")
+            fits = (row is not None and int(n["given_in"]) == int(n["year"]) + 1 and other is not None
+                    and other[0] == n["other_amount"] and other[1] != Decimal(row["amount"]))
+        if not fits:
+            raise SystemExit(f"figure note no longer matches the report: {n}")
+        row["note"] = n["note"]
+        if row in figure_rows:
+            row["next_report_amount"] = f"{other[1]:.2f}"
+
     # Disallowances across reports: each year should open at the balance the report before
     # closed with (a check only; no figure is taken from another year's report). Where a report
     # gives no balance, its note says what the next report opens with.
@@ -3006,13 +3047,14 @@ def main() -> int:
     common = ["year", "lgu_slug", "lgu", "report_url", "file_in_zip", "file_sha256", "part", "item", "toc_pages"]
     write(OUT / "verdicts.csv", verdict_rows, common[:3] + ["verdict", "opinion_quote"] + common[3:] + ["pdf_page"])
     write(OUT / "figures.csv", figure_rows,
-          common[:3] + ["figure", "label_as_printed", "amount_as_printed", "amount", "correction_note"]
+          common[:3] + ["figure", "label_as_printed", "amount_as_printed", "amount", "correction_note",
+                       "next_report_amount", "note"]
           + common[3:] + ["pdf_page"])
     prior_rows.sort(key=key)
     write(OUT / "prior-recommendations.csv", prior_rows,
           common[:3] + ["total", "fully_implemented"] + STATUSES[1:] + ["reiterated", "total_as_printed",
                                                                          "fully_implemented_as_printed", "stated_in",
-                                                                         "quote", "correction_note"]
+                                                                         "quote", "correction_note", "note"]
           + common[3:] + ["pdf_page"])
     finding_rows.sort(key=key)  # stable: each report's findings stay in COA's order
     write(OUT / "findings.csv", finding_rows,

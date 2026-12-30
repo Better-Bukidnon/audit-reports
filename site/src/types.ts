@@ -57,7 +57,16 @@ export type Index = {
   downloads: { path: string; rows: number }[];
 };
 
-export type Figure = { label: string; value: number; printed: string; correction: string | null; source: Source };
+export type Figure = {
+  label: string;
+  value: number;
+  printed: string;
+  correction: string | null;
+  /** COA's figure for this year in its next report, where it differs; the note says why. */
+  nextReport: number | null;
+  note: string | null;
+  source: Source;
+};
 
 export type Fund = {
   fund: string;
@@ -109,6 +118,7 @@ export type YearRecord = {
     /** The quote leads into a list too long to repeat here. */
     continues: boolean;
     correction: string | null;
+    note: string | null;
     source: Source;
   };
   findings: {

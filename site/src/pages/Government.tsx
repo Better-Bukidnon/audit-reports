@@ -228,6 +228,15 @@ function Statements({ gov, years }: { gov: Government; years: number[] }) {
       return f.correction ? [{ y, k, note: f.correction }] : [];
     }),
   );
+  // One line per year and reason: a restated year changes several figures at once.
+  const differing = years.flatMap((y) => {
+    const byNote = new Map<string, (typeof FIGURE_KEYS)[number][]>();
+    for (const k of FIGURE_KEYS) {
+      const { note } = gov.years[y]!.figures[k];
+      if (note) byNote.set(note, [...(byNote.get(note) ?? []), k]);
+    }
+    return [...byNote].map(([note, keys]) => ({ y, keys, note }));
+  });
 
   return (
     <section className={ui.section} aria-labelledby="statements-h">
@@ -250,6 +259,7 @@ function Statements({ gov, years }: { gov: Government; years: number[] }) {
                     <td key={y} className={numCell}>
                       {peso(f.value)}
                       {f.correction && <span title={t('corrected')}> †</span>}
+                      {f.note && <span title={t('figDiffers')}> ‡</span>}
                       <PageLink t={t} source={f.source} />
                     </td>
                   );
@@ -263,6 +273,17 @@ function Statements({ gov, years }: { gov: Government; years: number[] }) {
         <DataNote key={`${c.y}${c.k}`} kind="corrected">
           † {t('cy', { year: c.y })}, {t(`fig_${c.k}`)}: {c.note}
         </DataNote>
+      ))}
+      {differing.map((d) => (
+        <div key={`${d.y}${d.keys[0]}`} className="mt-2">
+          <DataNote kind="note">
+            ‡ {t('cy', { year: d.y })}: {d.note}
+          </DataNote>
+          <p className="mt-1 text-[13px] text-ink-2">
+            {t('figNextReport', { year: d.y, next: d.y + 1 })}{' '}
+            {d.keys.map((k) => `${t(`fig_${k}`)} ${peso(gov.years[d.y]!.figures[k].nextReport!)}`).join('; ')}
+          </p>
+        </div>
       ))}
     </section>
   );
@@ -382,6 +403,7 @@ function YearDetail({ gov, y }: { gov: Government; y: YearRecord }) {
         {recs.statedIn === 'Part III table, Total row' && <p className={ui.muted}>{t('recsFromTable')}</p>}
         {recs.statedIn === 'Part III status column, our count' && <p className={ui.muted}>{t('recsOurCount')}</p>}
         {recs.correction && <DataNote kind="corrected">{recs.correction}</DataNote>}
+        {recs.note && <DataNote kind="note">{recs.note}</DataNote>}
         {recs.quote && <Quote>{recs.quote}</Quote>}
         {recs.table && <PrintedTable table={recs.table} />}
         {recs.continues && <p className={ui.muted}>{t('recsContinues')}</p>}
