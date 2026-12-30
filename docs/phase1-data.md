@@ -21,8 +21,8 @@ appropriations the text of its report PDF, saved once beside each PDF by
 | File | One row per | Columns |
 | --- | --- | --- |
 | [`data/phase1/verdicts.csv`](../data/phase1/verdicts.csv) | report | year, government, `verdict`, `opinion_quote` (COA's opinion paragraph, word for word), source |
-| [`data/phase1/figures.csv`](../data/phase1/figures.csv) | report and figure | year, government, `figure`, `label_as_printed`, `amount_as_printed`, `amount` (the number we show), `correction_note` (empty unless corrected), source |
-| [`data/phase1/prior-recommendations.csv`](../data/phase1/prior-recommendations.csv) | report | year, government, `total` and `fully_implemented` (the numbers we show), the other statuses COA gives, `total_as_printed`, `fully_implemented_as_printed`, `stated_in`, `quote` (COA's sentence, word for word), `correction_note`, source ([below](#past-recommendations)) |
+| [`data/phase1/figures.csv`](../data/phase1/figures.csv) | report and figure | year, government, `figure`, `label_as_printed`, `amount_as_printed`, `amount` (the number we show), `correction_note` (empty unless corrected), `next_report_amount` and `note` (empty unless COA's next report gives another figure for that year, [below](#the-same-figure-in-the-next-report)), source |
+| [`data/phase1/prior-recommendations.csv`](../data/phase1/prior-recommendations.csv) | report | year, government, `total` and `fully_implemented` (the numbers we show), the other statuses COA gives, `total_as_printed`, `fully_implemented_as_printed`, `stated_in`, `quote` (COA's sentence, word for word), `correction_note`, `note`, source ([below](#past-recommendations)) |
 | [`data/phase1/findings.csv`](../data/phase1/findings.csv) | finding | year, government, `number` (COA's), `numbered` (`Word list`, `typed`, or `PDF`), `observation` (the finding's opening paragraph, word for word), source ([below](#findings)) |
 | [`data/phase1/finding-counts.csv`](../data/phase1/finding-counts.csv) | report | year, government, `findings` (the number we show), `numbers_as_printed`, `count_note` (empty unless COA's numbers don't run 1 to N), `numbered_after_findings` (numbers COA goes on to print on paragraphs with no recommendation), source |
 | [`data/phase1/disallowances.csv`](../data/phase1/disallowances.csv) | report | year, government, `disallowances`, `suspensions`, `charges` (the numbers we show, unsettled at December 31; empty where the report doesn't give one), each as printed, COA's `total_as_printed`, `funds` (filled only where COA gives the funds separately with no total), `note`, `quote` (COA's words under the heading, word for word), source ([below](#unsettled-disallowances)) |
@@ -34,6 +34,7 @@ appropriations the text of its report PDF, saved once beside each PDF by
 | [`data/phase1/pdf-reports.csv`](../data/phase1/pdf-reports.csv) | record | Valencia CY 2023, read by hand from the PDF (below), its findings, disallowances and appropriations included. The script merges it in |
 | [`data/phase1/corrections.csv`](../data/phase1/corrections.csv) | correction | date, report, figure, what COA printed, the figure we show, where the correction comes from, and the note shown with it ([below](#corrections)). The script applies it |
 | [`data/phase1/appendix-notes.csv`](../data/phase1/appendix-notes.csv) | note | date, report, fund, the appendix and the obligations it gives, and the note shown on the site where we keep the statement's figure (every appendix difference but Kitaotao CY 2024's, which is corrected; [below](#appropriations-and-obligations)). The script checks and applies it |
+| [`data/phase1/figure-notes.csv`](../data/phase1/figure-notes.csv) | note | date, report, figure, the report that gives another figure (`given_in`), that figure as printed, and the note shown on the site ([below](#the-same-figure-in-the-next-report)). The script checks and applies it |
 | [`data/phase1/errata.csv`](../data/phase1/errata.csv) | errata entry | date, report, errata file, where, what COA printed, what it should read ([below](#errata)). The script applies it |
 
 The source columns on every row: `report_url` (COA's page for the ZIP), `file_in_zip`,
@@ -99,6 +100,33 @@ confirms the corrected statement balances. Only the Malitbog figure is corrected
 | Kalilangan CY 2024 | Summary surplus 7,153,752.15; statement 7,153,572.15 | Digits swapped in the summary |
 | Province CY 2025 | Summary liabilities 2,869,987,707; statement 2,869,987,707.64 | The summary prints whole pesos and drops the centavos instead of rounding them. Not corrected: the statement is the figure we show |
 
+## The same figure in the next report
+
+Each statement prints last year's figures beside this year's. A check compares those with the
+figures we show for that year, read from its own report. Of 345 comparisons, 331 agree, 9 differ
+and 5 can't be run: Valencia CY 2022's next report is a PDF. Read by hand in the PDF's text, all
+5 agree.
+
+The 9 that differ aren't corrected, because neither report shows the other's figure to be a typo.
+The site keeps the figure from the year's own report, marks it ‡, and gives the later one with
+the reason (added 2026-12-30):
+
+| Report | Figure | Its own report (shown) | The next report | Why |
+| --- | --- | --- | --- | --- |
+| Manolo Fortich CY 2022 | Total assets | 2,239,459,678.18 | 2,126,009,945.99 | Restated. The CY 2023 statements label the column "2022 (restated)", and Note 30, Prior Period Adjustments, lists the adjustments |
+| | Total liabilities | 654,140,993.04 | 647,747,455.24 | Same |
+| | Equity | 1,585,318,685.14 | 1,478,262,490.75 | Same |
+| | Total revenue | 700,242,562.30 | 705,857,216.22 | Same |
+| | Surplus | 202,337,844.76 | 95,264,884.19 | Same |
+| Manolo Fortich CY 2023 | Total revenue | 674,744,336.38 | 674,444,502.53 | Other Losses of 299,833.85, an expense in the CY 2023 statement, are taken off other income in the CY 2024 one. Same surplus |
+| Don Carlos CY 2022 | Total revenue | 406,685,139.54 | 427,447,991.03 | The CY 2022 statement lists miscellaneous income of 20,762,851.49 below total revenue; the CY 2023 one includes it, as does the CY 2022 report's detailed statement by fund. Same surplus |
+| Don Carlos CY 2023 | Total assets | 1,270,961,302.95 | 1,263,793,626.11 | Lower by 7,167,676.84, the Due from and Due to Other Funds in the CY 2024 report's detailed statement by fund. Same equity |
+| | Total liabilities | 307,387,841.76 | 300,220,164.92 | Same |
+
+Each note is a row in [`data/phase1/figure-notes.csv`](../data/phase1/figure-notes.csv). The
+script stops if a report no longer gives the figure a note cites. A new difference is a new
+`FAIL` in `checks.csv`: find the reason, then add its note.
+
 ## Past recommendations
 
 Part III of each report lists the recommendations COA made in earlier years and whether
@@ -116,6 +144,10 @@ in COA's table of contents:
 | COA's sentence in Part III, quoted in `quote` | 88, including Valencia CY 2023, read by hand from the PDF (PDF p. 118, COA p. 102) |
 | The Total row of Part III's table by year of report | Province CY 2022 and CY 2024. Neither sums up in a sentence; the executive summary takes each earlier report in turn |
 | Our count of Part III's status column | Province CY 2023 and CY 2025, which have neither a sentence nor a table total. In CY 2023 COA numbers each status in the table, from "Fully Implemented1" to "Fully Implemented83" and "Not Implemented1" to "Not Implemented20", and the executive summary's figures by year of report add up to the same 83 of 103 (39 + 42 + 1 + 1 of 44 + 56 + 1 + 2) |
+
+San Fernando CY 2025's table counts 121 recommendations, where the site shows 63 of 110. COA's
+sentence gives both: 121 in all, of which 110 were evaluated, because 11 are repeated in Part II.
+A note on the page says so (also in `figure-notes.csv`, 2026-12-30).
 
 Quezon CY 2022's table of contents gives Part III as pages "116-113". It is kept as
 printed.

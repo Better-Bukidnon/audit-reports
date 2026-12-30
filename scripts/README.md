@@ -22,7 +22,7 @@ site: npm run build --> site/public/data/, then site/dist/
 
 | You changed | Run |
 | --- | --- |
-| `extract_phase1.py`, or a CSV kept by hand (`corrections.csv`, `errata.csv`, `appendix-notes.csv`, `pdf-reports.csv`) | [Step 5](#5-pull-the-data), then [step 6](#6-build-the-site) |
+| `extract_phase1.py`, or a CSV kept by hand (`corrections.csv`, `errata.csv`, `appendix-notes.csv`, `figure-notes.csv`, `pdf-reports.csv`) | [Step 5](#5-pull-the-data), then [step 6](#6-build-the-site) |
 | Only the site's code | [Step 6](#6-build-the-site) |
 | Nothing, but there's no `raw/` (a fresh clone) | Every step. The manifests say [which files to get](#getting-the-same-files-again) |
 | A new year of reports came out | Every step, for that year. See [A new year](#a-new-year) |
@@ -162,30 +162,31 @@ It reads every Word report in `raw/<year>/<government>/extracted/`, and the file
 4 saved, and rewrites the CSVs in `data/phase1/`. What each CSV holds, and how each item is
 found and checked, is in [docs/phase1-data.md](../docs/phase1-data.md).
 
-Four CSVs in `data/phase1/` are kept by hand. The script reads them and never writes them:
+Five CSVs in `data/phase1/` are kept by hand. The script reads them and never writes them:
 
 | File | Holds |
 | --- | --- |
 | `corrections.csv` | Figures COA printed wrong, where the same report shows the right one, and quotes we had wrong (`finding_<number>`) |
 | `errata.csv` | What COA's errata sheets correct |
 | `appendix-notes.csv` | A note for each fund where a budget appendix and the statement disagree |
+| `figure-notes.csv` | A note for each figure where COA prints another one for the same thing, in its next report or the same one |
 | `pdf-reports.csv` | Valencia CY 2023, read by hand from its PDF |
 
 If a row in one of them no longer fits what the script reads in the report, it stops with
-`correction no longer matches the report`, `errata no longer matches the report` or
-`appendix note no longer matches the report`. Either the reading changed or the report did;
+`correction no longer matches the report`, `errata no longer matches the report`,
+`appendix note no longer matches the report` or `figure note no longer matches the report`. Either the reading changed or the report did;
 find out which before touching the row.
 
 For CY 2022–2025 a good run prints this, then one line per failed check:
 
 ```
 92 verdicts: {'qualified': 91, 'disclaimer': 1}
-460 figures, 92 past-recommendation rows, 1299 findings in 92 reports, 92 disallowance rows (404 table rows), 177 appropriation rows (3538 table rows), 3375 checks, 95 failed
+460 figures, 92 past-recommendation rows, 1299 findings in 92 reports, 92 disallowance rows (404 table rows), 177 appropriation rows (3538 table rows), 3720 checks, 104 failed
   FAIL 2022 cabanglasan: past recommendations: our count of the Part III status column agrees - ...
 ```
 
-The 95 `FAIL` lines are expected. Each is about COA's own report: two places in it that
-disagree, or a figure it doesn't give. The Checks part of each section of
+The 104 `FAIL` lines are expected. Each is about COA's own reports: two places in one that
+disagree, a figure it doesn't give, or a figure the next year's report gives differently. The Checks part of each section of
 docs/phase1-data.md says how we read them. The script records them in `checks.csv` and
 changes nothing. A `FAIL` the docs don't explain is new: read it.
 

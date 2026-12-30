@@ -182,6 +182,8 @@ function yearRecord(slug, year) {
       value: need(num(r.amount, `${k} ${r.figure}`), `${k} ${r.figure}`),
       printed: r.amount_as_printed,
       correction: str(r.correction_note),
+      nextReport: num(r.next_report_amount, `${k} ${r.figure} next report`),
+      note: str(r.note),
       source: source(r),
     };
   }
@@ -233,6 +235,7 @@ function yearRecord(slug, year) {
       // COA's sentence leads into its list of every recommendation, which we don't repeat.
       continues: p.quote.endsWith(':') && !recsTable,
       correction: str(p.correction_note),
+      note: str(p.note),
       source: source(p),
     },
     findings: {
