@@ -10,6 +10,11 @@
 {
 	"name": "audit-bukidnon",
 	"compatibility_date": "2026-11-08",
+	// "wrangler deploy" makes the DNS record and certificate for this address
+	"routes": [{ "pattern": "audit.betterbukidnon.org", "custom_domain": true }],
+	// Both turn off by default once there is a route. Pull request previews need the workers.dev addresses
+	"workers_dev": true,
+	"preview_urls": true,
 	"assets": {
 		"directory": "./dist",
 		// The site routes on the path (/compare, /<slug>), so every path that isn't a file gets index.html

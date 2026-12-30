@@ -19,6 +19,9 @@ npx wrangler deploy                                              # Workers
 npx wrangler pages deploy dist --project-name audit-bukidnon     # Pages
 ```
 
+`npx wrangler deploy` also puts the site on `audit.betterbukidnon.org` (`routes` in `wrangler.jsonc`).
+Pull requests get a preview on `workers.dev`, which doesn't touch the live site.
+
 For builds on push, set the root directory to `site` and the build command to `npm run build`
 (Workers deploy command `npx wrangler deploy`; Pages output directory `dist`). `.node-version` pins
 Node 24 for both (Vite 8 needs 20.19 or 22.12 and up). Pages skips
