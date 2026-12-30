@@ -14,5 +14,7 @@
 		"directory": "./dist",
 		// The site routes on the path (/compare, /<slug>), so every path that isn't a file gets index.html
 		"not_found_handling": "single-page-application"
-	}
+	},
+	// Workers Builds runs "wrangler preview" for pull requests, and it fails without this block. Empty is enough.
+	"previews": {}
 }
