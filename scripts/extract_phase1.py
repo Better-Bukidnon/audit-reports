@@ -1150,6 +1150,17 @@ def findings(rep: Report) -> tuple[list[Finding], list[int]]:
     # remitted taxes ..."), not a finding.
     while chain and not any(r > chain[-1][2] for r in rec_at):
         chain.pop()
+    # The run above never picks a repeated number, since skipping it costs less. COA does use
+    # one twice (Don Carlos CY 2023 has two observations 6), so a paragraph repeating the number
+    # of the finding before it is a finding too, if it is bold and has a recommendation between
+    # it and each neighbour. The bold rule keeps out numbered items inside a recommendation.
+    for k in range(len(chain) - 1, -1, -1):
+        v, _, i, _ = chain[k]
+        end = chain[k + 1][2] if k + 1 < len(chain) else b
+        again = next((c for c in cands if c[0] == v and i < c[2] < end and rep.info[c[2]].bold >= 0.5
+                      and any(i < r < c[2] for r in rec_at) and any(c[2] < r < end for r in rec_at)), None)
+        if again:
+            chain.insert(k + 1, again)
 
     out = []
     for v, how, i, _ in chain:
@@ -1173,6 +1184,72 @@ def findings(rep: Report) -> tuple[list[Finding], list[int]]:
                 after.append(nxt)
                 nxt += 1
     return out, after
+
+
+# "The reversion of": Bukidnon (province) CY 2024, finding 12, whose statement is two paragraphs.
+GOES_ON = re.compile(r"^(?:moreover|furthermore|further|additionally|in addition|likewise|also|the reversion of)\b", re.I)
+YEAR_ROW = re.compile(r"^(?:CY\s*)?20\d\d\W*$")
+
+
+def table_lines(t: Table, first_row: int) -> list[dict]:
+    """A table of COA's for continuations.csv: one heading line, then its rows as printed.
+    Headings set over several rows, or across columns, are joined column by column."""
+    g = [[flat(c) for c in r] for r in (t.grid or t.rows)]
+    # A column with nothing under its heading is Word's, not COA's.
+    width = max(j for r in g[first_row:] for j, c in enumerate(r, start=1) if c)
+    heads = []
+    for j in range(width):
+        parts: dict[str, str] = {}
+        for r in g[:first_row]:
+            if j < len(r) and r[j]:
+                parts.setdefault(r[j].lower(), r[j])
+        # "Recommen- dations" is a word broken to fit COA's column
+        heads.append(re.sub(r"(?i)recommen- dations", "Recommendations", " – ".join(parts.values())))
+    lines = [("header", heads)] + [("row", r[:width]) for r in g[first_row:] if any(r)]
+    return [{"kind": k} | {f"cell_{j}": c for j, c in enumerate(r, start=1)} for k, r in lines]
+
+
+def finding_continuation(rep: Report, f: Finding) -> list[dict]:
+    """What COA's opening statement of a finding goes on to say after its first paragraph: the
+    list or table it leads into when it ends in a colon, up to the first paragraph that isn't
+    bold; or a further bold paragraph beginning "Moreover", "Additionally" and the like."""
+    colon = f.text.endswith(":")
+    out: list[dict] = []
+    for block, at in zip(rep.blocks, rep.block_start):
+        if at <= f.index:
+            continue
+        if isinstance(block, Table):
+            return table_lines(block, 1) if colon and not out else out
+        t = flat(block)
+        if not t or t in f.text:
+            continue
+        info = rep.info[at]
+        if info.bold < 0.5 or RECOMMENDATION.match(t) or not (colon or GOES_ON.match(t)):
+            break
+        out.append({"kind": "item" if info.label else "text", "label": info.label or "", "cell_1": t})
+    return out
+
+
+def recommendation_table(rep: Report) -> list[dict]:
+    """Part III's table by year of report, where it has one, row by row, and COA's footnotes to it."""
+    s, e = part3_range(rep)
+    for i in range(s, e):
+        t = rep.blocks[i]
+        if not isinstance(t, Table) or not t.rows or not YEAR_HEAD.match(t.rows[0][0].strip()):
+            continue
+        years = [n for n, r in enumerate(t.rows) if YEAR_ROW.match(r[0].strip())]
+        if not years:
+            continue
+        lines = table_lines(t, years[0])
+        # Libona CY 2025 adds a row of percentages under the total, with no label.
+        lines = [x for x in lines if x["kind"] == "header" or x["cell_1"]]
+        for b in rep.blocks[i + 1:e]:
+            if isinstance(b, Table) or (flat(b) and not flat(b).startswith("*")):
+                break
+            if flat(b):
+                lines.append({"kind": "text", "cell_1": flat(b)})
+        return lines
+    return []
 
 
 def toc_part2_pages(rep: Report) -> str:
@@ -1237,7 +1314,12 @@ def number_ranges(nums: list[int]) -> str:
 
 def count_row(numbers: list[int], after: list[int]) -> dict:
     n = len(numbers)
-    note = "" if numbers == list(range(1, n + 1)) else f"COA numbers these {n} findings {number_ranges(numbers)}."
+    note = ""
+    if numbers != list(range(1, n + 1)):
+        twice = sorted({v for v in numbers if numbers.count(v) > 1})
+        skipped = [v for v in range(1, max(numbers, default=0)) if v not in numbers]
+        slips = [f"{number_ranges(v)} {what}" for v, what in ((twice, "used twice"), (skipped, "skipped")) if v]
+        note = f"COA numbers these {n} findings {number_ranges(numbers)}{f' ({', '.join(slips)})' if slips else ''}."
     return {"findings": n, "numbers_as_printed": number_ranges(numbers), "count_note": note,
             "numbered_after_findings": number_ranges(after)}
 
@@ -2568,6 +2650,7 @@ def main() -> int:
     files, contents = manifests()
     verdict_rows, figure_rows, prior_rows, check_rows = [], [], [], []
     finding_rows, count_rows, pdf_counts = [], [], []
+    more_rows = []  # continuations.csv
     nd_rows, nd_table_rows, nd_pdf_tables, nd_meta = [], [], [], {}
     budget_rows, budget_table, budget_pdf_tables = [], [], []
     errata = read_csv(OUT / "errata.csv")
@@ -2630,6 +2713,9 @@ def main() -> int:
 
         prow, pchecks = prior_recommendations(rep, errata)
         prior_rows.append(base | prow)
+        for n, line in enumerate(recommendation_table(rep), start=1):
+            more_rows.append(base | {"part": "Part III", "item": PRIOR_ITEM, "toc_pages": toc_part3_page(rep),
+                                     "section": "past_recommendations", "line": n} | line)
         for name, ok, detail in pchecks:
             check(year, lgu, name, ok, detail)
 
@@ -2639,6 +2725,9 @@ def main() -> int:
         for f in found:
             finding_rows.append(base | where | {"number": f.number, "numbered": f.numbered, "observation": f.text,
                                                 "item": f"Observation {f.number}"})
+            for n, line in enumerate(finding_continuation(rep, f), start=1):
+                more_rows.append(base | where | {"item": f"Observation {f.number}", "section": "finding",
+                                                 "number": f.number, "line": n} | line)
         count_rows.append(base | where | count_row([f.number for f in found], after) | {"item": FINDINGS_ITEM})
         for name, ok, detail in finding_checks(rep, found, after, p2pages):
             check(year, lgu, name, ok, detail)
@@ -2813,10 +2902,12 @@ def main() -> int:
     # error remains visible in checks.csv.
     for c in corrections:
         if c["figure"].startswith("finding_"):
-            # A quote we had wrong, not COA: the row records our fix, and changes nothing here.
-            row = next((r for r in finding_rows if (r["year"], r["lgu_slug"], str(r["number"]))
-                        == (c["year"], c["lgu_slug"], c["figure"].removeprefix("finding_"))), None)
-            if row is None or not row["observation"].endswith(c["printed"]):
+            # A quote we had wrong (finding_<number>) or a finding we had missed
+            # (finding_<number>_added), not COA's mistake: the row records our fix, and changes
+            # nothing here. COA can use a number twice, so any finding with it may match.
+            number = c["figure"].removeprefix("finding_").removesuffix("_added")
+            if not any((r["year"], r["lgu_slug"], str(r["number"])) == (c["year"], c["lgu_slug"], number)
+                       and r["observation"].endswith(c["printed"]) for r in finding_rows):
                 raise SystemExit(f"correction no longer matches the report: {c}")
             continue
         if c["figure"].startswith("obligations_"):
@@ -2926,6 +3017,10 @@ def main() -> int:
     finding_rows.sort(key=key)  # stable: each report's findings stay in COA's order
     write(OUT / "findings.csv", finding_rows,
           common[:3] + ["number", "numbered", "observation"] + common[3:] + ["pdf_page"])
+    more_rows.sort(key=lambda r: key(r) + (r["section"],))  # stable: COA's order
+    write(OUT / "continuations.csv", more_rows,
+          common[:3] + ["section", "number", "line", "kind", "label"] + [f"cell_{j}" for j in range(1, 9)]
+          + common[3:] + ["pdf_page"])
     count_rows.sort(key=key)
     write(OUT / "finding-counts.csv", count_rows,
           common[:3] + ["findings", "numbers_as_printed", "count_note", "numbered_after_findings"]

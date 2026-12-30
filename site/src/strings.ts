@@ -97,6 +97,7 @@ const en = {
   reportError: 'Report an error',
   reportErrorSubject: 'Audit Reports: error in {name} CY {year}, {what}',
   coaWords: "COA's words",
+  coaTable: "COA's table",
   corrected: 'Corrected',
   note: 'Note',
   ourArithmetic: 'our arithmetic',
@@ -155,7 +156,7 @@ const en = {
   secFindings: 'Findings',
   findingsCount: '{n} findings in Part II of the report',
   findingsNotProof:
-    "A finding is not proof of wrongdoing. It is something COA asked the government to fix, and the report carries management's reply to it. Below is the opening paragraph of each finding, in COA's words. COA's recommendation and management's reply are in the report.",
+    "A finding is not proof of wrongdoing. It is something COA asked the government to fix, and the report carries management's reply to it. Below is COA's opening statement of each finding, in its own words. COA's recommendation and management's reply are in the report.",
   findingsNumberedAfter:
     "COA goes on to number {numbers} on notes with no recommendation, such as taxes remitted. Those aren't findings, so they aren't counted.",
   findingNo: 'Observation {n}',
@@ -166,6 +167,8 @@ const en = {
   recs_forImplementation: 'For implementation',
   recs_closed: 'Closed',
   recs_reiterated: 'Reiterated',
+  recsContinues:
+    "COA's list goes on from here, one recommendation at a time. It runs too long to repeat, so read it in the report itself.",
   recsHow:
     "COA's own count, from Part III of the report. What goes into the total differs between reports, so totals aren't strictly comparable.",
   recsFromTable: "Taken from the Total row of Part III's table: this report doesn't sum up in a sentence.",
@@ -175,6 +178,17 @@ const en = {
   dis_disallowances: 'Disallowances',
   dis_suspensions: 'Suspensions',
   dis_charges: 'Charges',
+  noticesHow:
+    "Rows and amounts as COA prints them. A dash or an empty cell is COA's. The column headings are ours.",
+  colNotice: 'Notice',
+  allFunds: 'All funds',
+  notice_beginning: 'Balance at start of year',
+  notice_error_in_previous_aar: "Error in last year's report",
+  notice_adjusted_beginning: 'Corrected starting balance',
+  notice_issued: 'Issued this year',
+  notice_matured_to_nd: 'Became a disallowance',
+  notice_settled: 'Settled this year',
+  notice_ending: 'Balance at end of year',
   disHelp_disallowances: 'Spending COA ruled improper, to be paid back by the persons liable. Includes amounts under appeal.',
   disHelp_suspensions: 'Payments COA put on hold until missing documents or explanations come in. Not a ruling.',
   disHelp_charges: "Money due to the government that COA found wasn't collected, or was under-collected.",
@@ -272,6 +286,7 @@ const en = {
   'dl_prior-recommendations': 'Past recommendations: COA’s total and each status, with its sentence',
   dl_findings: 'Each finding: COA’s number and its opening paragraph',
   'dl_finding-counts': 'The number of findings per report, and numbers COA prints after them',
+  dl_continuations: 'What COA’s words lead into: lists and tables that follow a finding or the past recommendations',
   dl_disallowances: 'Unsettled suspensions, disallowances and charges, one row per report',
   'dl_disallowance-tables': 'COA’s table of notices, row by row, for each report cited',
   dl_appropriations: 'Each fund’s final budget, obligations and share obligated',
@@ -302,6 +317,7 @@ const en = {
   corr_obligations_general_fund: 'Obligations, General Fund',
   corr_obligations_special_education_fund: 'Obligations, Special Education Fund',
   corr_finding: 'Finding {n}, end of the quote',
+  corr_finding_added: 'Finding {n}, one we had missed',
   dataErrorH: 'Report an error',
   dataErrorP:
     'Found something wrong? Email {email} with the government, the year and the figure. Every section of a government’s page has a link that starts the email for you.',
@@ -406,6 +422,7 @@ const fil: Strings = {
   reportError: 'Mag-ulat ng mali',
   reportErrorSubject: 'Audit Reports: mali sa {name} CY {year}, {what}',
   coaWords: 'Mga salita ng COA',
+  coaTable: 'Talahanayan ng COA',
   corrected: 'Iwinasto',
   note: 'Paalala',
   ourArithmetic: 'aming kuwenta',
@@ -462,7 +479,7 @@ const fil: Strings = {
   secFindings: 'Mga natuklasan',
   findingsCount: '{n} natuklasan sa Part II ng ulat',
   findingsNotProof:
-    'Ang natuklasan ay hindi patunay ng pagkakamali o katiwalian. Ito ay bagay na hiniling ng COA na ayusin ng pamahalaan, at nasa ulat ang sagot ng pamunuan dito. Nasa ibaba ang unang talata ng bawat natuklasan, sa mga salita ng COA. Nasa ulat ang rekomendasyon ng COA at ang sagot ng pamunuan.',
+    'Ang natuklasan ay hindi patunay ng pagkakamali o katiwalian. Ito ay bagay na hiniling ng COA na ayusin ng pamahalaan, at nasa ulat ang sagot ng pamunuan dito. Nasa ibaba ang pambungad na pahayag ng COA sa bawat natuklasan, sa sarili nitong mga salita. Nasa ulat ang rekomendasyon ng COA at ang sagot ng pamunuan.',
   findingsNumberedAfter:
     'Nilalagyan pa ng COA ng numerong {numbers} ang mga talang walang rekomendasyon, gaya ng mga buwis na nai-remit. Hindi ito mga natuklasan, kaya hindi binibilang.',
   findingNo: 'Obserbasyon {n}',
@@ -473,6 +490,8 @@ const fil: Strings = {
   recs_forImplementation: 'Ipatutupad pa',
   recs_closed: 'Isinara',
   recs_reiterated: 'Inulit',
+  recsContinues:
+    'Nagpapatuloy mula rito ang listahan ng COA, isa-isang rekomendasyon. Masyado itong mahaba para ulitin, kaya basahin ito sa mismong ulat.',
   recsHow:
     'Sariling bilang ng COA, mula sa Part III ng ulat. Iba-iba sa bawat ulat kung ano ang kasama sa kabuuan, kaya hindi eksaktong maihahambing ang mga kabuuan.',
   recsFromTable: 'Kinuha sa Total na hanay ng talahanayan sa Part III: walang pangungusap na nagbubuod sa ulat na ito.',
@@ -483,6 +502,17 @@ const fil: Strings = {
   dis_disallowances: 'Mga disallowance',
   dis_suspensions: 'Mga suspension',
   dis_charges: 'Mga charge',
+  noticesHow:
+    'Mga hanay at halaga ayon sa pagkakalimbag ng COA. Sa COA ang gitling o blangkong puwang. Sa amin ang mga pamagat ng kolum.',
+  colNotice: 'Notice',
+  allFunds: 'Lahat ng pondo',
+  notice_beginning: 'Balanse sa simula ng taon',
+  notice_error_in_previous_aar: 'Mali sa ulat ng nakaraang taon',
+  notice_adjusted_beginning: 'Naiwastong panimulang balanse',
+  notice_issued: 'Inilabas ngayong taon',
+  notice_matured_to_nd: 'Naging disallowance',
+  notice_settled: 'Naayos ngayong taon',
+  notice_ending: 'Balanse sa katapusan ng taon',
   disHelp_disallowances:
     'Gastos na ipinasya ng COA na hindi wasto, na dapat ibalik ng mga taong mananagot. Kasama ang mga halagang inaapela.',
   disHelp_suspensions:
@@ -581,6 +611,7 @@ const fil: Strings = {
   'dl_prior-recommendations': 'Mga nakaraang rekomendasyon: ang kabuuan ng COA at bawat katayuan, kasama ang pangungusap nito',
   dl_findings: 'Bawat natuklasan: ang numero ng COA at ang unang talata nito',
   'dl_finding-counts': 'Ang bilang ng natuklasan bawat ulat, at mga numerong inilimbag ng COA pagkatapos ng mga ito',
+  dl_continuations: 'Ang kasunod ng mga salita ng COA: mga listahan at talahanayan pagkatapos ng natuklasan o ng mga nakaraang rekomendasyon',
   dl_disallowances: 'Mga suspension, disallowance at charge na hindi pa naaayos, isang hanay bawat ulat',
   'dl_disallowance-tables': 'Ang talahanayan ng COA ng mga notice, hanay-hanay, para sa bawat ulat na sinipi',
   dl_appropriations: 'Ang huling badyet, obligasyon at bahaging na-obliga ng bawat pondo',
@@ -611,6 +642,7 @@ const fil: Strings = {
   corr_obligations_general_fund: 'Obligasyon, General Fund',
   corr_obligations_special_education_fund: 'Obligasyon, Special Education Fund',
   corr_finding: 'Finding {n}, dulo ng sipi',
+  corr_finding_added: 'Finding {n}, hindi namin naisama noon',
   dataErrorH: 'Mag-ulat ng mali',
   dataErrorP:
     'May nakitang mali? Mag-email sa {email} kasama ang pamahalaan, ang taon at ang halaga. May link ang bawat seksyon ng pahina ng isang pamahalaan na magsisimula ng email para sa inyo.',
@@ -711,6 +743,7 @@ const ceb: Strings = {
   reportError: 'I-report ang sayop',
   reportErrorSubject: 'Audit Reports: sayop sa {name} CY {year}, {what}',
   coaWords: 'Mga pulong sa COA',
+  coaTable: 'Talaan sa COA',
   corrected: 'Gitul-id',
   note: 'Pahinumdom',
   ourArithmetic: 'among kuwenta',
@@ -767,7 +800,7 @@ const ceb: Strings = {
   secFindings: 'Mga nakit-an',
   findingsCount: '{n} ka nakit-an sa Part II sa report',
   findingsNotProof:
-    'Ang nakit-an dili pamatuod nga adunay sayop nga binuhatan. Butang kini nga gihangyo sa COA nga ayohon sa gobyerno, ug anaa sa report ang tubag sa pangulohan. Sa ubos mao ang unang parapo sa matag nakit-an, sa mga pulong sa COA. Anaa sa report ang rekomendasyon sa COA ug ang tubag sa pangulohan.',
+    'Ang nakit-an dili pamatuod nga adunay sayop nga binuhatan. Butang kini nga gihangyo sa COA nga ayohon sa gobyerno, ug anaa sa report ang tubag sa pangulohan. Sa ubos mao ang pangbukas nga pahayag sa COA sa matag nakit-an, sa kaugalingon niining mga pulong. Anaa sa report ang rekomendasyon sa COA ug ang tubag sa pangulohan.',
   findingsNumberedAfter:
     'Gibutangan pa sa COA og numero nga {numbers} ang mga nota nga walay rekomendasyon, sama sa mga buhis nga na-remit. Dili kini mga nakit-an, busa wala giihap.',
   findingNo: 'Obserbasyon {n}',
@@ -778,6 +811,8 @@ const ceb: Strings = {
   recs_forImplementation: 'Tumanon pa',
   recs_closed: 'Gisirado',
   recs_reiterated: 'Gisubli',
+  recsContinues:
+    'Nagpadayon gikan dinhi ang listahan sa COA, usa-usa ka rekomendasyon. Taas ra kaayo kini aron subli-on, busa basaha kini sa report mismo.',
   recsHow:
     'Kaugalingong ihap sa COA, gikan sa Part III sa report. Lain-lain sa matag report kung unsa ang naapil sa kinatibuk-an, busa dili eksaktong matandi ang mga kinatibuk-an.',
   recsFromTable: 'Gikuha sa Total nga laray sa talaan sa Part III: walay pulong nga nagsumaryo sa kini nga report.',
@@ -787,6 +822,17 @@ const ceb: Strings = {
   dis_disallowances: 'Mga disallowance',
   dis_suspensions: 'Mga suspension',
   dis_charges: 'Mga charge',
+  noticesHow:
+    'Mga laray ug kantidad sumala sa giimprinta sa COA. Iya sa COA ang gitling o blangko nga selda. Amoa ang mga ulohan sa kolum.',
+  colNotice: 'Notice',
+  allFunds: 'Tanang pondo',
+  notice_beginning: 'Balanse sa sinugdanan sa tuig',
+  notice_error_in_previous_aar: 'Sayop sa report sa miaging tuig',
+  notice_adjusted_beginning: 'Natul-id nga sinugdanang balanse',
+  notice_issued: 'Gipagula karong tuiga',
+  notice_matured_to_nd: 'Nahimong disallowance',
+  notice_settled: 'Nahusay karong tuiga',
+  notice_ending: 'Balanse sa kataposan sa tuig',
   disHelp_disallowances:
     'Gasto nga gihukman sa COA nga dili husto, nga kinahanglang ibalik sa mga tawo nga manubag. Apil ang mga kantidad nga gi-apela.',
   disHelp_suspensions:
@@ -885,6 +931,7 @@ const ceb: Strings = {
   'dl_prior-recommendations': 'Mga miaging rekomendasyon: ang kinatibuk-an sa COA ug matag kahimtang, uban ang pulong niini',
   dl_findings: 'Matag nakit-an: ang numero sa COA ug ang unang parapo niini',
   'dl_finding-counts': 'Ang gidaghanon sa nakit-an matag report, ug mga numero nga giimprinta sa COA human niini',
+  dl_continuations: 'Ang nagsunod sa mga pulong sa COA: mga listahan ug talaan human sa nakit-an o sa mga miaging rekomendasyon',
   dl_disallowances: 'Mga suspension, disallowance ug charge nga wala pa mahusay, usa ka laray matag report',
   'dl_disallowance-tables': 'Ang talaan sa COA sa mga notice, laray-laray, para sa matag report nga gikutlo',
   dl_appropriations: 'Ang kataposang badyet, obligasyon ug bahin nga na-obliga sa matag pondo',
@@ -915,6 +962,7 @@ const ceb: Strings = {
   corr_obligations_general_fund: 'Obligasyon, General Fund',
   corr_obligations_special_education_fund: 'Obligasyon, Special Education Fund',
   corr_finding: 'Finding {n}, katapusan sa kinutlo',
+  corr_finding_added: 'Finding {n}, wala namo maapil kaniadto',
   dataErrorH: 'I-report ang sayop',
   dataErrorP:
     'Adunay nakitang sayop? Mag-email sa {email} uban ang gobyerno, ang tuig ug ang numero. Ang matag seksyon sa panid sa usa ka gobyerno adunay link nga magsugod sa email para kaninyo.',

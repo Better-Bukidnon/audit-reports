@@ -16,6 +16,7 @@ const dataDir = resolve(site, '..', 'data');
 const phase1 = resolve(dataDir, 'phase1');
 const out = resolve(site, 'public', 'data');
 
+const NOTICE_COLUMNS = ['beginning', 'error_in_previous_aar', 'adjusted_beginning', 'issued', 'matured_to_nd', 'settled', 'ending'];
 const VERDICTS = new Set(['unmodified', 'qualified', 'adverse', 'disclaimer']);
 const FIGURES = ['total_assets', 'total_liabilities', 'net_assets_equity', 'total_revenue', 'surplus_deficit'];
 
@@ -125,6 +126,8 @@ const figures = groupByReport(await csv(resolve(phase1, 'figures.csv')));
 const findings = groupByReport(await csv(resolve(phase1, 'findings.csv')));
 const appropriations = groupByReport(await csv(resolve(phase1, 'appropriations.csv')));
 const corrections = await csv(resolve(phase1, 'corrections.csv'));
+const disallowanceTables = groupByReport(await csv(resolve(phase1, 'disallowance-tables.csv')));
+const continuations = groupByReport(await csv(resolve(phase1, 'continuations.csv')));
 
 const files = new Map();
 for (const year of YEARS) {
@@ -134,6 +137,35 @@ for (const year of YEARS) {
 }
 
 // ---------- Shape ----------
+
+/** What COA's words lead into: list items and closing sentences, and a table, as printed. */
+function continuation(lines) {
+  if (!lines.length) return null;
+  const head = lines.find((l) => l.kind === 'header');
+  const cells = (l, n) => Array.from({ length: n }, (_, i) => l[`cell_${i + 1}`] ?? '');
+  const width = head ? cells(head, 8).findLastIndex((c) => c !== '') + 1 : 0;
+  return {
+    paragraphs: lines
+      .filter((l) => l.kind === 'item' || l.kind === 'text')
+      .map((l) => ({ label: str(l.label), text: l.cell_1 })),
+    table: head
+      ? { head: cells(head, width), rows: lines.filter((l) => l.kind === 'row').map((l) => cells(l, width)) }
+      : null,
+  };
+}
+
+/** COA's table of notices, one per fund where it splits them, with the columns that report has. */
+function noticeTables(k) {
+  const rows = disallowanceTables.get(k) ?? [];
+  return [...new Set(rows.map((r) => r.fund))].map((fund) => {
+    const mine = rows.filter((r) => r.fund === fund).map((r) => {
+      const other = r.other_columns ? r.other_columns.split('; ').map((x) => x.split(': ')) : [];
+      return { label: r.label_as_printed, cells: { ...r, ...Object.fromEntries(other.map(([c, v]) => [c, v === 'blank' ? '' : v])) } };
+    });
+    const columns = NOTICE_COLUMNS.filter((c) => mine.some((r) => r.cells[c] !== undefined && r.cells[c] !== ''));
+    return { fund, columns, rows: mine.map((r) => ({ label: r.label, cells: columns.map((c) => r.cells[c] ?? '') })) };
+  });
+}
 
 function yearRecord(slug, year) {
   const k = `${year}|${slug}`;
@@ -157,7 +189,15 @@ function yearRecord(slug, year) {
 
   const p = need(priorRecs.get(k), `past recommendations for ${k}`);
   const fc = need(findingCounts.get(k), `finding count for ${k}`);
-  const items = (findings.get(k) ?? []).map((r) => ({ number: r.number, text: r.observation, source: source(r) }));
+  const more = continuations.get(k) ?? [];
+  const items = (findings.get(k) ?? []).map((r) => ({
+    number: r.number,
+    text: r.observation,
+    more: continuation(more.filter((l) => l.section === 'finding' && l.number === r.number)),
+    source: source(r),
+  }));
+  for (const f of items) if (f.text.endsWith(':') && !f.more) throw new Error(`${k}: finding ${f.number} stops at a colon`);
+  const recsTable = continuation(more.filter((l) => l.section === 'past_recommendations'));
   if (items.length !== Number(fc.findings)) throw new Error(`${k}: ${items.length} findings listed, count says ${fc.findings}`);
 
   const d = need(disallowances.get(k), `disallowances for ${k}`);
@@ -189,6 +229,9 @@ function yearRecord(slug, year) {
       reiterated: num(p.reiterated, k),
       statedIn: p.stated_in,
       quote: str(p.quote),
+      table: recsTable?.table ?? null,
+      // COA's sentence leads into its list of every recommendation, which we don't repeat.
+      continues: p.quote.endsWith(':') && !recsTable,
       correction: str(p.correction_note),
       source: source(p),
     },
@@ -206,6 +249,7 @@ function yearRecord(slug, year) {
       charges: num(d.charges, k),
       note: str(d.note),
       quote: str(d.quote),
+      tables: noticeTables(k),
       source: source(d),
     },
     budget,

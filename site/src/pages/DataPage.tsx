@@ -18,6 +18,8 @@ function describe(t: T, path: string): string {
 function figureLabel(t: T, figure: string): string {
   const finding = /^finding_(\d+)$/.exec(figure);
   if (finding) return t('corr_finding', { n: finding[1]! });
+  const added = /^finding_(\d+)_added$/.exec(figure);
+  if (added) return t('corr_finding_added', { n: added[1]! });
   const key = `corr_${figure}`;
   return key in STRINGS.en ? t(key as Key) : figure;
 }
