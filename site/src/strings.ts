@@ -34,6 +34,41 @@ const en = {
   footDisclaimer:
     'Volunteer civic project. Not an official government website, and not affiliated with the Commission on Audit.',
 
+  // Notice to accept on the first visit
+  noticeH: 'Before you read the data',
+  noticeSource:
+    'The data on this site comes from the Annual Audit Reports of the Commission on Audit (COA). Better Bukidnon, a volunteer project, only collected and interpreted it. This is not a COA website.',
+  noticeReport: 'Found a mistake? Email {email}.',
+  noticeAccept: 'I understand and accept',
+
+  // The AI note (first-visit notice and footer) and the Disclaimer page
+  aiH: 'AI-assisted analysis.',
+  aiNote:
+    "The figures and quotes on this site were pulled from COA's reports, and its text and translations drafted, with {models}, with human oversight. They may contain errors, misread figures or outdated data. Always check the official COA report before citing.",
+  aiMore: 'Read the full disclaimer',
+  disclaimerTitle: 'Disclaimer',
+  disclaimerLede: "An independent reading of COA's audit reports, not an official government record.",
+  discWhoH: 'Not a government website',
+  discWhoP:
+    'This site is run by Better Bukidnon, a volunteer civic project. It is not affiliated with the Commission on Audit, and it does not speak for COA, any local government or any official.',
+  discSourceH: 'Where the data comes from',
+  discSourceP1:
+    "The figures and quotes come from COA's Annual Audit Reports and executive summaries for the Province of Bukidnon, its cities and its municipalities, CY {from}–{to}. Each one links to its report and says where in it.",
+  discSourceP2: "Where this site differs from COA's report, COA's report is the one to follow.",
+  discOursH: 'What is our interpretation',
+  discOursP:
+    "Better Bukidnon chose what to show, counted the findings, worked out the percentages and wrote the explanations. In a few places COA's report prints a figure that the same report shows is wrong. There we show the corrected figure, with what COA printed and the reason.",
+  discOursLink: 'See the corrections and download the data',
+  discAiH: 'AI-assisted, with human oversight',
+  discNoAccuseH: 'No accusations of wrongdoing',
+  discNoAccuseP1:
+    "Nothing on this site accuses any person, office or government of a crime, corruption or any other wrongdoing. Please don't read it or share it that way.",
+  discNoAccuseP2:
+    'A finding is what COA observed in an audit. A finding, a disallowance or a qualified opinion is not proof of wrongdoing, and some may have been answered, settled or appealed since the report came out.',
+  discLangH: 'Translations',
+  discLangP:
+    "The Filipino and Cebuano text is a first draft and may contain mistakes. COA's own words are quoted in English, as COA wrote them.",
+
   // Shared
   loading: 'Loading…',
   loadError: "The data didn't load. Check your connection and reload the page.",
@@ -62,6 +97,7 @@ const en = {
   reportError: 'Report an error',
   reportErrorSubject: 'Audit Reports: error in {name} CY {year}, {what}',
   coaWords: "COA's words",
+  coaTable: "COA's table",
   corrected: 'Corrected',
   note: 'Note',
   ourArithmetic: 'our arithmetic',
@@ -120,7 +156,7 @@ const en = {
   secFindings: 'Findings',
   findingsCount: '{n} findings in Part II of the report',
   findingsNotProof:
-    "A finding is not proof of wrongdoing. It is something COA asked the government to fix, and the report carries management's reply to it. Below is the opening paragraph of each finding, in COA's words. COA's recommendation and management's reply are in the report.",
+    "A finding is not proof of wrongdoing. It is something COA asked the government to fix, and the report carries management's reply to it. Below is COA's opening statement of each finding, in its own words. COA's recommendation and management's reply are in the report.",
   findingsNumberedAfter:
     "COA goes on to number {numbers} on notes with no recommendation, such as taxes remitted. Those aren't findings, so they aren't counted.",
   findingNo: 'Observation {n}',
@@ -131,6 +167,8 @@ const en = {
   recs_forImplementation: 'For implementation',
   recs_closed: 'Closed',
   recs_reiterated: 'Reiterated',
+  recsContinues:
+    "COA's list goes on from here, one recommendation at a time. It runs too long to repeat, so read it in the report itself.",
   recsHow:
     "COA's own count, from Part III of the report. What goes into the total differs between reports, so totals aren't strictly comparable.",
   recsFromTable: "Taken from the Total row of Part III's table: this report doesn't sum up in a sentence.",
@@ -140,6 +178,17 @@ const en = {
   dis_disallowances: 'Disallowances',
   dis_suspensions: 'Suspensions',
   dis_charges: 'Charges',
+  noticesHow:
+    "Rows and amounts as COA prints them. A dash or an empty cell is COA's. The column headings are ours.",
+  colNotice: 'Notice',
+  allFunds: 'All funds',
+  notice_beginning: 'Balance at start of year',
+  notice_error_in_previous_aar: "Error in last year's report",
+  notice_adjusted_beginning: 'Corrected starting balance',
+  notice_issued: 'Issued this year',
+  notice_matured_to_nd: 'Became a disallowance',
+  notice_settled: 'Settled this year',
+  notice_ending: 'Balance at end of year',
   disHelp_disallowances: 'Spending COA ruled improper, to be paid back by the persons liable. Includes amounts under appeal.',
   disHelp_suspensions: 'Payments COA put on hold until missing documents or explanations come in. Not a ruling.',
   disHelp_charges: "Money due to the government that COA found wasn't collected, or was under-collected.",
@@ -237,6 +286,7 @@ const en = {
   'dl_prior-recommendations': 'Past recommendations: COA’s total and each status, with its sentence',
   dl_findings: 'Each finding: COA’s number and its opening paragraph',
   'dl_finding-counts': 'The number of findings per report, and numbers COA prints after them',
+  dl_continuations: 'What COA’s words lead into: lists and tables that follow a finding or the past recommendations',
   dl_disallowances: 'Unsettled suspensions, disallowances and charges, one row per report',
   'dl_disallowance-tables': 'COA’s table of notices, row by row, for each report cited',
   dl_appropriations: 'Each fund’s final budget, obligations and share obligated',
@@ -251,7 +301,7 @@ const en = {
     "COA's files themselves (ZIP, Word and PDF) aren't hosted here. The source lists give each file's COA page and SHA-256 checksum, so anyone can download the same file from COA and check it.",
   dataCorrectionsH: 'Corrections',
   dataCorrectionsP:
-    'Nothing changes silently. Where a report itself shows that a figure it prints is wrong, we show the corrected figure with a note, and list the correction here with its date and reason.',
+    'Nothing changes silently. Where a report itself shows that a figure it prints is wrong, we show the corrected figure with a note, and list the correction here with its date and reason. We list our own mistakes here too.',
   colDate: 'Date',
   colReport: 'Report',
   colFigure: 'Figure',
@@ -266,6 +316,8 @@ const en = {
   corr_prior_recommendations_reiterated: 'Past recommendations reiterated',
   corr_obligations_general_fund: 'Obligations, General Fund',
   corr_obligations_special_education_fund: 'Obligations, Special Education Fund',
+  corr_finding: 'Finding {n}, end of the quote',
+  corr_finding_added: 'Finding {n}, one we had missed',
   dataErrorH: 'Report an error',
   dataErrorP:
     'Found something wrong? Email {email} with the government, the year and the figure. Every section of a government’s page has a link that starts the email for you.',
@@ -307,6 +359,41 @@ const fil: Strings = {
   footDisclaimer:
     'Proyektong sibiko ng mga boluntaryo. Hindi opisyal na website ng gobyerno, at walang kaugnayan sa Commission on Audit.',
 
+  // Notice to accept on the first visit
+  noticeH: 'Bago ninyo basahin ang datos',
+  noticeSource:
+    'Ang datos sa site na ito ay mula sa Annual Audit Reports ng Commission on Audit (COA). Tinipon at binigyang-kahulugan lamang ito ng Better Bukidnon, isang proyekto ng mga boluntaryo. Hindi ito website ng COA.',
+  noticeReport: 'May nakitang mali? Mag-email sa {email}.',
+  noticeAccept: 'Nauunawaan at tinatanggap ko',
+
+  // The AI note (first-visit notice and footer) and the Disclaimer page
+  aiH: 'Pagsusuring tinulungan ng AI.',
+  aiNote:
+    'Ang mga numero at sipi sa site na ito ay kinuha sa mga ulat ng COA, at ang teksto at mga salin nito ay binalangkas, sa tulong ng {models}, nang may pangangasiwa ng tao. Maaaring may mga mali, maling nabasang numero o lumang datos. Laging tingnan ang opisyal na ulat ng COA bago ito banggitin.',
+  aiMore: 'Basahin ang buong disclaimer',
+  disclaimerTitle: 'Disclaimer',
+  disclaimerLede: 'Isang malayang pagbasa sa mga ulat ng COA, hindi opisyal na rekord ng pamahalaan.',
+  discWhoH: 'Hindi website ng pamahalaan',
+  discWhoP:
+    'Ang site na ito ay pinatatakbo ng Better Bukidnon, isang sibikong proyekto ng mga boluntaryo. Wala itong kaugnayan sa Commission on Audit, at hindi ito nagsasalita para sa COA, sa alinmang lokal na pamahalaan o sinumang opisyal.',
+  discSourceH: 'Saan galing ang datos',
+  discSourceP1:
+    'Ang mga numero at sipi ay mula sa Annual Audit Reports at executive summary ng COA para sa Lalawigan ng Bukidnon, mga lungsod at mga bayan nito, CY {from}–{to}. May link ang bawat isa sa ulat nito at nakasaad kung saang bahagi ito makikita.',
+  discSourceP2: 'Kung may pagkakaiba ang site na ito at ang ulat ng COA, ang ulat ng COA ang dapat sundin.',
+  discOursH: 'Alin ang aming interpretasyon',
+  discOursP:
+    'Ang Better Bukidnon ang pumili ng ipapakita, nagbilang ng mga finding, nagkuwenta ng mga porsiyento at sumulat ng mga paliwanag. Sa ilang lugar, may numerong nakalimbag sa ulat ng COA na ipinapakita ng ulat ding iyon na mali. Doon, ang itinamang numero ang ipinapakita namin, kasama ang inilimbag ng COA at ang dahilan.',
+  discOursLink: 'Tingnan ang mga pagwawasto at i-download ang datos',
+  discAiH: 'Tinulungan ng AI, may pangangasiwa ng tao',
+  discNoAccuseH: 'Walang paratang ng katiwalian',
+  discNoAccuseP1:
+    'Walang anuman sa site na ito ang nagpaparatang ng krimen, katiwalian o anumang maling gawain sa sinumang tao, tanggapan o pamahalaan. Huwag po itong basahin o ibahagi nang ganoon.',
+  discNoAccuseP2:
+    'Ang finding ay ang napansin ng COA sa audit. Ang finding, disallowance o qualified opinion ay hindi patunay ng maling gawain, at maaaring ang ilan ay nasagot, naayos o naiapela na mula nang lumabas ang ulat.',
+  discLangH: 'Mga salin',
+  discLangP:
+    'Ang tekstong Filipino at Cebuano ay unang borador at maaaring may mga mali. Ang mismong mga salita ng COA ay sinipi sa Ingles, gaya ng pagkakasulat ng COA.',
+
   loading: 'Naglo-load…',
   loadError: 'Hindi na-load ang datos. Tingnan ang inyong koneksyon at i-reload ang pahina.',
   notGiven: 'Hindi ibinibigay ng ulat ang halagang ito.',
@@ -335,6 +422,7 @@ const fil: Strings = {
   reportError: 'Mag-ulat ng mali',
   reportErrorSubject: 'Audit Reports: mali sa {name} CY {year}, {what}',
   coaWords: 'Mga salita ng COA',
+  coaTable: 'Talahanayan ng COA',
   corrected: 'Iwinasto',
   note: 'Paalala',
   ourArithmetic: 'aming kuwenta',
@@ -391,7 +479,7 @@ const fil: Strings = {
   secFindings: 'Mga natuklasan',
   findingsCount: '{n} natuklasan sa Part II ng ulat',
   findingsNotProof:
-    'Ang natuklasan ay hindi patunay ng pagkakamali o katiwalian. Ito ay bagay na hiniling ng COA na ayusin ng pamahalaan, at nasa ulat ang sagot ng pamunuan dito. Nasa ibaba ang unang talata ng bawat natuklasan, sa mga salita ng COA. Nasa ulat ang rekomendasyon ng COA at ang sagot ng pamunuan.',
+    'Ang natuklasan ay hindi patunay ng pagkakamali o katiwalian. Ito ay bagay na hiniling ng COA na ayusin ng pamahalaan, at nasa ulat ang sagot ng pamunuan dito. Nasa ibaba ang pambungad na pahayag ng COA sa bawat natuklasan, sa sarili nitong mga salita. Nasa ulat ang rekomendasyon ng COA at ang sagot ng pamunuan.',
   findingsNumberedAfter:
     'Nilalagyan pa ng COA ng numerong {numbers} ang mga talang walang rekomendasyon, gaya ng mga buwis na nai-remit. Hindi ito mga natuklasan, kaya hindi binibilang.',
   findingNo: 'Obserbasyon {n}',
@@ -402,6 +490,8 @@ const fil: Strings = {
   recs_forImplementation: 'Ipatutupad pa',
   recs_closed: 'Isinara',
   recs_reiterated: 'Inulit',
+  recsContinues:
+    'Nagpapatuloy mula rito ang listahan ng COA, isa-isang rekomendasyon. Masyado itong mahaba para ulitin, kaya basahin ito sa mismong ulat.',
   recsHow:
     'Sariling bilang ng COA, mula sa Part III ng ulat. Iba-iba sa bawat ulat kung ano ang kasama sa kabuuan, kaya hindi eksaktong maihahambing ang mga kabuuan.',
   recsFromTable: 'Kinuha sa Total na hanay ng talahanayan sa Part III: walang pangungusap na nagbubuod sa ulat na ito.',
@@ -412,6 +502,17 @@ const fil: Strings = {
   dis_disallowances: 'Mga disallowance',
   dis_suspensions: 'Mga suspension',
   dis_charges: 'Mga charge',
+  noticesHow:
+    'Mga hanay at halaga ayon sa pagkakalimbag ng COA. Sa COA ang gitling o blangkong puwang. Sa amin ang mga pamagat ng kolum.',
+  colNotice: 'Notice',
+  allFunds: 'Lahat ng pondo',
+  notice_beginning: 'Balanse sa simula ng taon',
+  notice_error_in_previous_aar: 'Mali sa ulat ng nakaraang taon',
+  notice_adjusted_beginning: 'Naiwastong panimulang balanse',
+  notice_issued: 'Inilabas ngayong taon',
+  notice_matured_to_nd: 'Naging disallowance',
+  notice_settled: 'Naayos ngayong taon',
+  notice_ending: 'Balanse sa katapusan ng taon',
   disHelp_disallowances:
     'Gastos na ipinasya ng COA na hindi wasto, na dapat ibalik ng mga taong mananagot. Kasama ang mga halagang inaapela.',
   disHelp_suspensions:
@@ -510,6 +611,7 @@ const fil: Strings = {
   'dl_prior-recommendations': 'Mga nakaraang rekomendasyon: ang kabuuan ng COA at bawat katayuan, kasama ang pangungusap nito',
   dl_findings: 'Bawat natuklasan: ang numero ng COA at ang unang talata nito',
   'dl_finding-counts': 'Ang bilang ng natuklasan bawat ulat, at mga numerong inilimbag ng COA pagkatapos ng mga ito',
+  dl_continuations: 'Ang kasunod ng mga salita ng COA: mga listahan at talahanayan pagkatapos ng natuklasan o ng mga nakaraang rekomendasyon',
   dl_disallowances: 'Mga suspension, disallowance at charge na hindi pa naaayos, isang hanay bawat ulat',
   'dl_disallowance-tables': 'Ang talahanayan ng COA ng mga notice, hanay-hanay, para sa bawat ulat na sinipi',
   dl_appropriations: 'Ang huling badyet, obligasyon at bahaging na-obliga ng bawat pondo',
@@ -524,7 +626,7 @@ const fil: Strings = {
     'Hindi naka-host dito ang mismong mga file ng COA (ZIP, Word at PDF). Ibinibigay ng mga listahan ng pinagmulan ang pahina sa COA at SHA-256 checksum ng bawat file, kaya maaaring i-download ng sinuman ang parehong file mula sa COA at suriin ito.',
   dataCorrectionsH: 'Mga pagwawasto',
   dataCorrectionsP:
-    'Walang binabago nang tahimik. Kung ang ulat mismo ang nagpapakitang mali ang isang halagang nakalimbag dito, ipinapakita namin ang iwinastong halaga na may paalala, at inililista rito ang pagwawasto kasama ang petsa at dahilan.',
+    'Walang binabago nang tahimik. Kung ang ulat mismo ang nagpapakitang mali ang isang halagang nakalimbag dito, ipinapakita namin ang iwinastong halaga na may paalala, at inililista rito ang pagwawasto kasama ang petsa at dahilan. Inililista rin namin dito ang sarili naming mga mali.',
   colDate: 'Petsa',
   colReport: 'Ulat',
   colFigure: 'Halaga',
@@ -539,6 +641,8 @@ const fil: Strings = {
   corr_prior_recommendations_reiterated: 'Mga nakaraang rekomendasyong inulit',
   corr_obligations_general_fund: 'Obligasyon, General Fund',
   corr_obligations_special_education_fund: 'Obligasyon, Special Education Fund',
+  corr_finding: 'Finding {n}, dulo ng sipi',
+  corr_finding_added: 'Finding {n}, hindi namin naisama noon',
   dataErrorH: 'Mag-ulat ng mali',
   dataErrorP:
     'May nakitang mali? Mag-email sa {email} kasama ang pamahalaan, ang taon at ang halaga. May link ang bawat seksyon ng pahina ng isang pamahalaan na magsisimula ng email para sa inyo.',
@@ -576,6 +680,41 @@ const ceb: Strings = {
   footDisclaimer:
     'Proyekto sa mga boluntaryo. Dili opisyal nga website sa gobyerno, ug walay kalabotan sa Commission on Audit.',
 
+  // Notice to accept on the first visit
+  noticeH: 'Sa dili pa ninyo basahon ang datos',
+  noticeSource:
+    'Ang datos niini nga site gikan sa Annual Audit Reports sa Commission on Audit (COA). Gitigom ug gihatagan lang kini og kahulogan sa Better Bukidnon, usa ka proyekto sa mga boluntaryo. Dili kini website sa COA.',
+  noticeReport: 'Naa moy nakitang sayop? Pag-email sa {email}.',
+  noticeAccept: 'Nakasabot ug midawat ko',
+
+  // The AI note (first-visit notice and footer) and the Disclaimer page
+  aiH: 'Pagtuki nga gitabangan sa AI.',
+  aiNote:
+    'Ang mga numero ug kinutlo niini nga site gikuha gikan sa mga report sa COA, ug ang teksto ug mga hubad niini gi-draft, sa tabang sa {models}, uban sa pagdumala sa tawo. Posibleng adunay mga sayop, sayop nga pagkabasa sa numero o karaan nga datos. Tan-awa kanunay ang opisyal nga report sa COA sa dili pa kini kutloon.',
+  aiMore: 'Basaha ang tibuok disclaimer',
+  disclaimerTitle: 'Disclaimer',
+  disclaimerLede: 'Usa ka independenteng pagbasa sa mga report sa COA, dili opisyal nga rekord sa gobyerno.',
+  discWhoH: 'Dili website sa gobyerno',
+  discWhoP:
+    'Kini nga site gipadagan sa Better Bukidnon, usa ka sibikong proyekto sa mga boluntaryo. Wala kini kalambigitan sa Commission on Audit, ug wala kini magsulti alang sa COA, sa bisan unsang lokal nga gobyerno o bisan kinsang opisyal.',
+  discSourceH: 'Asa gikan ang datos',
+  discSourceP1:
+    'Ang mga numero ug kinutlo gikan sa Annual Audit Reports ug executive summary sa COA para sa Probinsya sa Bukidnon, mga siyudad ug mga lungsod niini, CY {from}–{to}. Ang matag usa naay link sa report ug nag-ingon kung asa kini makita.',
+  discSourceP2: 'Kung magkalahi kini nga site ug ang report sa COA, ang report sa COA ang sundon.',
+  discOursH: 'Unsa ang among interpretasyon',
+  discOursP:
+    'Ang Better Bukidnon ang nagpili kung unsay ipakita, nag-ihap sa mga finding, nagkuwenta sa mga porsyento ug nagsulat sa mga pagpasabot. Sa pipila ka dapit, ang report sa COA nag-imprinta og numero nga gipakita sa mao ra nga report nga sayop. Didto, ang gitul-id nga numero ang among gipakita, uban sa giimprinta sa COA ug ang rason.',
+  discOursLink: 'Tan-awa ang mga pagtul-id ug i-download ang datos',
+  discAiH: 'Gitabangan sa AI, uban sa pagdumala sa tawo',
+  discNoAccuseH: 'Walay pasangil og kalapasan',
+  discNoAccuseP1:
+    'Walay bisan unsa niini nga site nga nagpasangil og krimen, korapsyon o bisan unsang kalapasan sa bisan kinsang tawo, opisina o gobyerno. Palihog ayaw kini basaha o ipaambit sa ingon niana.',
+  discNoAccuseP2:
+    'Ang finding mao ang namatikdan sa COA sa audit. Ang finding, disallowance o qualified opinion dili pamatuod sa kalapasan, ug ang uban posibleng natubag, nahusay o na-apela na sukad migawas ang report.',
+  discLangH: 'Mga hubad',
+  discLangP:
+    'Ang teksto sa Filipino ug Cebuano unang draft pa ug posibleng adunay mga sayop. Ang kaugalingong pulong sa COA gikutlo sa Ingles, sama sa pagkasulat sa COA.',
+
   loading: 'Nagkarga…',
   loadError: 'Wala makarga ang datos. Susiha ang inyong koneksyon ug i-reload ang panid.',
   notGiven: 'Wala kini nga numero sa report.',
@@ -604,6 +743,7 @@ const ceb: Strings = {
   reportError: 'I-report ang sayop',
   reportErrorSubject: 'Audit Reports: sayop sa {name} CY {year}, {what}',
   coaWords: 'Mga pulong sa COA',
+  coaTable: 'Talaan sa COA',
   corrected: 'Gitul-id',
   note: 'Pahinumdom',
   ourArithmetic: 'among kuwenta',
@@ -660,7 +800,7 @@ const ceb: Strings = {
   secFindings: 'Mga nakit-an',
   findingsCount: '{n} ka nakit-an sa Part II sa report',
   findingsNotProof:
-    'Ang nakit-an dili pamatuod nga adunay sayop nga binuhatan. Butang kini nga gihangyo sa COA nga ayohon sa gobyerno, ug anaa sa report ang tubag sa pangulohan. Sa ubos mao ang unang parapo sa matag nakit-an, sa mga pulong sa COA. Anaa sa report ang rekomendasyon sa COA ug ang tubag sa pangulohan.',
+    'Ang nakit-an dili pamatuod nga adunay sayop nga binuhatan. Butang kini nga gihangyo sa COA nga ayohon sa gobyerno, ug anaa sa report ang tubag sa pangulohan. Sa ubos mao ang pangbukas nga pahayag sa COA sa matag nakit-an, sa kaugalingon niining mga pulong. Anaa sa report ang rekomendasyon sa COA ug ang tubag sa pangulohan.',
   findingsNumberedAfter:
     'Gibutangan pa sa COA og numero nga {numbers} ang mga nota nga walay rekomendasyon, sama sa mga buhis nga na-remit. Dili kini mga nakit-an, busa wala giihap.',
   findingNo: 'Obserbasyon {n}',
@@ -671,6 +811,8 @@ const ceb: Strings = {
   recs_forImplementation: 'Tumanon pa',
   recs_closed: 'Gisirado',
   recs_reiterated: 'Gisubli',
+  recsContinues:
+    'Nagpadayon gikan dinhi ang listahan sa COA, usa-usa ka rekomendasyon. Taas ra kaayo kini aron subli-on, busa basaha kini sa report mismo.',
   recsHow:
     'Kaugalingong ihap sa COA, gikan sa Part III sa report. Lain-lain sa matag report kung unsa ang naapil sa kinatibuk-an, busa dili eksaktong matandi ang mga kinatibuk-an.',
   recsFromTable: 'Gikuha sa Total nga laray sa talaan sa Part III: walay pulong nga nagsumaryo sa kini nga report.',
@@ -680,6 +822,17 @@ const ceb: Strings = {
   dis_disallowances: 'Mga disallowance',
   dis_suspensions: 'Mga suspension',
   dis_charges: 'Mga charge',
+  noticesHow:
+    'Mga laray ug kantidad sumala sa giimprinta sa COA. Iya sa COA ang gitling o blangko nga selda. Amoa ang mga ulohan sa kolum.',
+  colNotice: 'Notice',
+  allFunds: 'Tanang pondo',
+  notice_beginning: 'Balanse sa sinugdanan sa tuig',
+  notice_error_in_previous_aar: 'Sayop sa report sa miaging tuig',
+  notice_adjusted_beginning: 'Natul-id nga sinugdanang balanse',
+  notice_issued: 'Gipagula karong tuiga',
+  notice_matured_to_nd: 'Nahimong disallowance',
+  notice_settled: 'Nahusay karong tuiga',
+  notice_ending: 'Balanse sa kataposan sa tuig',
   disHelp_disallowances:
     'Gasto nga gihukman sa COA nga dili husto, nga kinahanglang ibalik sa mga tawo nga manubag. Apil ang mga kantidad nga gi-apela.',
   disHelp_suspensions:
@@ -778,6 +931,7 @@ const ceb: Strings = {
   'dl_prior-recommendations': 'Mga miaging rekomendasyon: ang kinatibuk-an sa COA ug matag kahimtang, uban ang pulong niini',
   dl_findings: 'Matag nakit-an: ang numero sa COA ug ang unang parapo niini',
   'dl_finding-counts': 'Ang gidaghanon sa nakit-an matag report, ug mga numero nga giimprinta sa COA human niini',
+  dl_continuations: 'Ang nagsunod sa mga pulong sa COA: mga listahan ug talaan human sa nakit-an o sa mga miaging rekomendasyon',
   dl_disallowances: 'Mga suspension, disallowance ug charge nga wala pa mahusay, usa ka laray matag report',
   'dl_disallowance-tables': 'Ang talaan sa COA sa mga notice, laray-laray, para sa matag report nga gikutlo',
   dl_appropriations: 'Ang kataposang badyet, obligasyon ug bahin nga na-obliga sa matag pondo',
@@ -792,7 +946,7 @@ const ceb: Strings = {
     'Wala gi-host dinhi ang mismong mga file sa COA (ZIP, Word ug PDF). Ang mga lista sa tinubdan naghatag sa panid sa COA ug SHA-256 checksum sa matag file, busa bisan kinsa makadownload sa samang file gikan sa COA ug makasusi niini.',
   dataCorrectionsH: 'Mga pagtul-id',
   dataCorrectionsP:
-    'Walay gibag-o nga hilom. Kung ang report mismo ang nagpakita nga sayop ang usa ka numero nga naimprinta niini, among ipakita ang gitul-id nga numero uban ang pahinumdom, ug ilista dinhi ang pagtul-id uban ang petsa ug rason.',
+    'Walay gibag-o nga hilom. Kung ang report mismo ang nagpakita nga sayop ang usa ka numero nga naimprinta niini, among ipakita ang gitul-id nga numero uban ang pahinumdom, ug ilista dinhi ang pagtul-id uban ang petsa ug rason. Among gilista usab dinhi ang among kaugalingong mga sayop.',
   colDate: 'Petsa',
   colReport: 'Report',
   colFigure: 'Numero',
@@ -807,6 +961,8 @@ const ceb: Strings = {
   corr_prior_recommendations_reiterated: 'Mga miaging rekomendasyon nga gisubli',
   corr_obligations_general_fund: 'Obligasyon, General Fund',
   corr_obligations_special_education_fund: 'Obligasyon, Special Education Fund',
+  corr_finding: 'Finding {n}, katapusan sa kinutlo',
+  corr_finding_added: 'Finding {n}, wala namo maapil kaniadto',
   dataErrorH: 'I-report ang sayop',
   dataErrorP:
     'Adunay nakitang sayop? Mag-email sa {email} uban ang gobyerno, ang tuig ug ang numero. Ang matag seksyon sa panid sa usa ka gobyerno adunay link nga magsugod sa email para kaninyo.',

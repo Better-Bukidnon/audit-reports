@@ -18,7 +18,15 @@ import {
 import { Place } from '../components/Place';
 import { Stats } from '../components/Stats';
 import { NotFound } from './NotFound';
-import { FIGURE_KEYS, type Fund, type Government, type Source, type YearRecord } from '../types';
+import {
+  FIGURE_KEYS,
+  type CoaTable,
+  type Fund,
+  type Government,
+  type NoticeTable,
+  type Source,
+  type YearRecord,
+} from '../types';
 
 const isCombined = (fund: string) => fund !== 'General Fund' && fund !== 'Special Education Fund';
 
@@ -322,8 +330,9 @@ function YearDetail({ gov, y }: { gov: Government; y: YearRecord }) {
         )}
         <SourceLine source={y.findings.source} year={year} name={name} what={t('secFindings')} />
         <ol className="mt-4">
-          {y.findings.items.map((f) => (
-            <li key={f.number} className="border-t border-rule-soft py-3.5">
+          {/* COA can use a number twice, so the number alone is not a key. */}
+          {y.findings.items.map((f, i) => (
+            <li key={`${year}-${i}`} className="border-t border-rule-soft py-3.5">
               <p className="mb-1.5 text-[12.5px] text-ink-3">
                 <span className={ui.label}>{t('findingNo', { n: f.number })}</span>
                 {f.source.pdfPage && (
@@ -339,7 +348,14 @@ function YearDetail({ gov, y }: { gov: Government; y: YearRecord }) {
               </p>
               <blockquote lang="en" className="text-[14.5px] leading-relaxed text-ink-2">
                 {f.text}
+                {f.more?.paragraphs.map((p, j) => (
+                  <p key={j} className={cx('mt-2 mb-0', p.label && 'flex gap-2 pl-4')}>
+                    {p.label && <span className="shrink-0">{p.label}</span>}
+                    <span>{p.text}</span>
+                  </p>
+                ))}
               </blockquote>
+              {f.more?.table && <PrintedTable table={f.more.table} />}
             </li>
           ))}
         </ol>
@@ -367,6 +383,8 @@ function YearDetail({ gov, y }: { gov: Government; y: YearRecord }) {
         {recs.statedIn === 'Part III status column, our count' && <p className={ui.muted}>{t('recsOurCount')}</p>}
         {recs.correction && <DataNote kind="corrected">{recs.correction}</DataNote>}
         {recs.quote && <Quote>{recs.quote}</Quote>}
+        {recs.table && <PrintedTable table={recs.table} />}
+        {recs.continues && <p className={ui.muted}>{t('recsContinues')}</p>}
         <SourceLine source={recs.source} year={year} name={name} what={t('secRecs')} />
       </section>
 
@@ -390,6 +408,7 @@ function YearDetail({ gov, y }: { gov: Government; y: YearRecord }) {
         </dl>
         {y.disallowances.note && <DataNote kind="note">{y.disallowances.note}</DataNote>}
         {y.disallowances.quote && <Quote>{y.disallowances.quote}</Quote>}
+        {y.disallowances.tables.length > 0 && <Notices tables={y.disallowances.tables} />}
         <SourceLine source={y.disallowances.source} year={year} name={name} what={t('secDisallowances')} />
       </section>
 
@@ -418,6 +437,98 @@ function YearDetail({ gov, y }: { gov: Government; y: YearRecord }) {
           <SourceLine key={`${s.item}${s.pages}${s.pdfPage}`} source={s} year={year} name={name} what={t('secBudget')} />
         ))}
       </section>
+    </div>
+  );
+}
+
+/** A table from the report, as COA printed it, headings included. */
+function PrintedTable({ table }: { table: CoaTable }) {
+  const t = useT();
+  // Words read from the left, amounts and counts line up on the right.
+  const isText = table.head.map((_, i) => i === 0 || table.rows.some((r) => /[a-z]{4}/i.test(r[i]!)));
+  return (
+    <div className="my-3.5">
+      <p className={cx(ui.label, 'mb-1')}>{t('coaTable')}</p>
+      <div className={ui.tableWrap}>
+        <table className={ui.table} lang="en">
+          <thead>
+            <tr>
+              {table.head.map((h, i) => (
+                <th key={i} scope="col" className={cx(ui.th, isText[i] ? ui.left : ui.numWrap)}>
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((r, i) => (
+              <tr key={i}>
+                {r.map((c, j) =>
+                  j === 0 ? (
+                    <th key={j} scope="row" className={rowHead}>
+                      {c}
+                    </th>
+                  ) : (
+                    <td key={j} className={isText[j] ? cx(ui.td, ui.left) : numCell}>
+                      {c}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+/** COA's table of notices: its rows and amounts, under our column headings. */
+function Notices({ tables }: { tables: NoticeTable[] }) {
+  const t = useT();
+  return (
+    <div className="my-3.5">
+      <p className={cx(ui.label, 'mb-1')}>{t('coaTable')}</p>
+      <p className={ui.sectionNote}>{t('noticesHow')}</p>
+      {tables.map((n) => (
+        <div key={n.fund} className="mb-4">
+          {(tables.length > 1 || n.fund !== 'all') && (
+            <p className="mb-1.5 text-sm font-semibold">
+              {n.fund === 'all' ? t('allFunds') : <span lang="en">{n.fund}</span>}
+            </p>
+          )}
+          <div className={ui.tableWrap}>
+            <table className={ui.table}>
+              <thead>
+                <tr>
+                  <th scope="col" className={cx(ui.th, ui.left)}>
+                    {t('colNotice')}
+                  </th>
+                  {n.columns.map((c) => (
+                    <th key={c} scope="col" className={cx(ui.th, ui.numWrap)}>
+                      {t(`notice_${c}`)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {n.rows.map((r, i) => (
+                  <tr key={i}>
+                    <th scope="row" lang="en" className={rowHead}>
+                      {r.label}
+                    </th>
+                    {r.cells.map((c, j) => (
+                      <td key={j} className={numCell}>
+                        {c}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

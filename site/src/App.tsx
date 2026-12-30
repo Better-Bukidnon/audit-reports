@@ -4,12 +4,14 @@ import { Link, useRouter } from './router';
 import { LANGS } from './strings';
 import { THEMES, useTheme } from './theme';
 import { cx, ui } from './ui';
-import { ERROR_EMAIL } from './components/bits';
+import { AI_MODELS, ERROR_EMAIL } from './components/bits';
+import { Notice } from './components/Notice';
 import { Home } from './pages/Home';
 import { GovernmentPage } from './pages/Government';
 import { Compare } from './pages/Compare';
 import { About } from './pages/About';
 import { DataPage } from './pages/DataPage';
+import { Disclaimer } from './pages/Disclaimer';
 import { NotFound } from './pages/NotFound';
 
 const NAV = [
@@ -55,6 +57,7 @@ function Page() {
   if (path === '/compare') return <Compare />;
   if (path === '/about') return <About />;
   if (path === '/data') return <DataPage />;
+  if (path === '/disclaimer') return <Disclaimer />;
   const m = /^\/([a-z0-9-]+)$/.exec(path);
   if (m) return <GovernmentPage slug={m[1]!} />;
   return <NotFound />;
@@ -62,6 +65,7 @@ function Page() {
 
 /** The nav item a path belongs to: government pages sit under Governments. */
 function section(path: string) {
+  if (path === '/disclaimer') return null;
   if (NAV.some((n) => n.to === path)) return path;
   return /^\/[a-z0-9-]+$/.test(path) ? '/' : null;
 }
@@ -78,6 +82,7 @@ export function App() {
 
   return (
     <>
+      <Notice />
       <a
         href="#main-content"
         className="absolute -top-12 left-2 z-[2000] bg-ink px-3.5 py-2 text-paper focus:top-2 focus:text-paper"
@@ -219,7 +224,10 @@ export function App() {
               <a href={`mailto:${ERROR_EMAIL}`}>{ERROR_EMAIL}</a>
             </li>
           </ul>
-          <p className="mt-6 mb-0 text-[12.5px] text-ink-3">{t('footDisclaimer')}</p>
+          <p className="mt-6 mb-2 text-[12.5px] text-ink-3">{t('footDisclaimer')}</p>
+          <p className="mb-0 max-w-[860px] text-[12.5px] text-ink-3">
+            <strong>{t('aiH')}</strong> {t('aiNote', { models: AI_MODELS })} <Link to="/disclaimer">{t('aiMore')}</Link>
+          </p>
         </div>
       </footer>
     </>

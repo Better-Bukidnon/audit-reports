@@ -71,6 +71,24 @@ export type Fund = {
   source: Source;
 };
 
+/** A table of COA's, cell by cell as printed. */
+export type CoaTable = { head: string[]; rows: string[][] };
+
+/** What a finding's opening paragraph leads into. */
+export type Continuation = { paragraphs: { label: string | null; text: string }[]; table: CoaTable | null };
+
+export type NoticeColumn =
+  | 'beginning'
+  | 'error_in_previous_aar'
+  | 'adjusted_beginning'
+  | 'issued'
+  | 'matured_to_nd'
+  | 'settled'
+  | 'ending';
+
+/** COA's table of suspensions, disallowances and charges, for one fund ("all" unless COA splits them). */
+export type NoticeTable = { fund: string; columns: NoticeColumn[]; rows: { label: string; cells: string[] }[] };
+
 export type YearRecord = {
   year: number;
   report: { url: string; format: string; bytes: number };
@@ -87,6 +105,9 @@ export type YearRecord = {
     reiterated: number | null;
     statedIn: string;
     quote: string | null;
+    table: CoaTable | null;
+    /** The quote leads into a list too long to repeat here. */
+    continues: boolean;
     correction: string | null;
     source: Source;
   };
@@ -96,7 +117,7 @@ export type YearRecord = {
     countNote: string | null;
     numberedAfter: string | null;
     source: Source;
-    items: { number: string; text: string; source: Source }[];
+    items: { number: string; text: string; more: Continuation | null; source: Source }[];
   };
   disallowances: {
     disallowances: number | null;
@@ -104,6 +125,7 @@ export type YearRecord = {
     charges: number | null;
     note: string | null;
     quote: string | null;
+    tables: NoticeTable[];
     source: Source;
   };
   budget: Fund[];

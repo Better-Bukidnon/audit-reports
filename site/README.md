@@ -19,6 +19,9 @@ npx wrangler deploy                                              # Workers
 npx wrangler pages deploy dist --project-name audit-bukidnon     # Pages
 ```
 
+`npx wrangler deploy` also puts the site on `audit.betterbukidnon.org` (`routes` in `wrangler.jsonc`).
+Pull requests get a preview on `workers.dev`, which doesn't touch the live site.
+
 For builds on push, set the root directory to `site` and the build command to `npm run build`
 (Workers deploy command `npx wrangler deploy`; Pages output directory `dist`). `.node-version` pins
 Node 24 for both (Vite 8 needs 20.19 or 22.12 and up). Pages skips
@@ -44,9 +47,11 @@ change the CSV (or `extract_phase1.py`), never the JSON.
 
 | What | Where |
 | --- | --- |
-| Pages | `src/pages/`: Home, Government (`/<slug>`, `?cy=2023` for a year), Compare, About, DataPage |
+| Pages | `src/pages/`: Home, Government (`/<slug>`, `?cy=2023` for a year), Compare, About, DataPage, Disclaimer |
 | Shared parts | `src/components/`: verdict badge, source line, quotes, notes, KPI row |
 | Every visible string, in `en`, `fil` and `ceb` | `src/strings.ts`. A key missing from `fil` or `ceb` fails the type check |
+| The notice readers accept on their first visit | `src/components/Notice.tsx`. Accepting is saved as `ar-notice`; change its value there to ask everyone again |
+| The AI models the notice, footer and Disclaimer page name | `AI_MODELS` in `src/components/bits.tsx`. Add a model when it is used on the data or text |
 | Tokens (colors, fonts, page width) | `src/index.css`, as Tailwind theme values: `bg-paper`, `text-ink-3`, `font-hero`, `max-w-page` |
 | Light and dark | `src/index.css` redefines the color tokens under `[data-theme='dark']`. The reader's choice is saved as `ar-theme`; until they choose, the device's setting decides. `index.html` sets it before the first paint, `src/theme.ts` after. Use a token, never a fixed color like `text-white`, or it won't change with the theme |
 | Class lists used in several places | `src/ui.ts` |

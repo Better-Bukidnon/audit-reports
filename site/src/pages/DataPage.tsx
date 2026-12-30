@@ -16,20 +16,28 @@ function describe(t: T, path: string): string {
 
 /** The figure a correction is to, in words; the raw name if there's no label for it yet. */
 function figureLabel(t: T, figure: string): string {
+  const finding = /^finding_(\d+)$/.exec(figure);
+  if (finding) return t('corr_finding', { n: finding[1]! });
+  const added = /^finding_(\d+)_added$/.exec(figure);
+  if (added) return t('corr_finding_added', { n: added[1]! });
   const key = `corr_${figure}`;
   return key in STRINGS.en ? t(key as Key) : figure;
 }
 
-/** Corrected counts are whole numbers; corrected amounts are pesos; empty clears a count. */
+/** A corrected quote, not a number. */
+const isQuote = (v: string) => v !== '' && Number.isNaN(Number(v));
+
+/** Corrected counts are whole numbers; corrected amounts are pesos; empty clears a count; quotes stay as they are. */
 function shown(v: string): string {
   if (v === '') return '—';
-  return /^\d+$/.test(v) ? v : peso(Number(v));
+  return /^\d+$/.test(v) || isQuote(v) ? v : peso(Number(v));
 }
 
 const th = cx(ui.th, ui.left);
 const thNum = cx(ui.th, ui.num);
 const td = cx(ui.td, ui.left);
 const tdNum = cx(ui.td, ui.num);
+const tdQuote = cx(td, 'min-w-52 text-[13px]');
 
 export function DataPage() {
   const t = useT();
@@ -124,10 +132,12 @@ export function DataPage() {
                     </Link>
                   </td>
                   <td className={cx(td, 'min-w-40')}>{figureLabel(t, c.figure)}</td>
-                  <td className={tdNum} lang="en">
+                  <td className={isQuote(c.corrected) ? tdQuote : tdNum} lang="en">
                     {c.printed || '—'}
                   </td>
-                  <td className={tdNum}>{shown(c.corrected)}</td>
+                  <td className={isQuote(c.corrected) ? tdQuote : tdNum} lang="en">
+                    {shown(c.corrected)}
+                  </td>
                   <td className={cx(td, 'min-w-80 text-[13px] text-ink-2')} lang="en">
                     {c.note}
                   </td>

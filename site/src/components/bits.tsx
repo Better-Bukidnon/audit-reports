@@ -6,6 +6,9 @@ import type { Source, Verdict } from '../types';
 
 export const ERROR_EMAIL = 'volunteer@betterbukidnon.org';
 
+/** The AI models used on the data, text and translations. Add one when it is used. */
+export const AI_MODELS = 'Claude (Opus 5.5, Opus 5.6)';
+
 /** Sets --c to a verdict's color, for text-(--c), bg-(--c) and border-(--c). */
 export const verdictColor = (v: Verdict) => ({ '--c': `var(--color-v-${v})` }) as CSSProperties;
 

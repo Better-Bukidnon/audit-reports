@@ -166,7 +166,7 @@ Four CSVs in `data/phase1/` are kept by hand. The script reads them and never wr
 
 | File | Holds |
 | --- | --- |
-| `corrections.csv` | Figures COA printed wrong, where the same report shows the right one |
+| `corrections.csv` | Figures COA printed wrong, where the same report shows the right one, and quotes we had wrong (`finding_<number>`) |
 | `errata.csv` | What COA's errata sheets correct |
 | `appendix-notes.csv` | A note for each fund where a budget appendix and the statement disagree |
 | `pdf-reports.csv` | Valencia CY 2023, read by hand from its PDF |
@@ -180,7 +180,7 @@ For CY 2022–2025 a good run prints this, then one line per failed check:
 
 ```
 92 verdicts: {'qualified': 91, 'disclaimer': 1}
-460 figures, 92 past-recommendation rows, 1298 findings in 92 reports, 92 disallowance rows (404 table rows), 177 appropriation rows (3538 table rows), 3375 checks, 95 failed
+460 figures, 92 past-recommendation rows, 1299 findings in 92 reports, 92 disallowance rows (404 table rows), 177 appropriation rows (3538 table rows), 3375 checks, 95 failed
   FAIL 2022 cabanglasan: past recommendations: our count of the Part III status column agrees - ...
 ```
 

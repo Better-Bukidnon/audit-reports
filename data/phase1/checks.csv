@@ -1017,8 +1017,8 @@ year,lgu_slug,check,result,detail
 2023,don-carlos,past recommendations: executive summary words match numerals,pass,all agree
 2023,don-carlos,past recommendations: Part III table agrees,n/a,no table by year of report
 2023,don-carlos,past recommendations: our count of the Part III status column agrees,pass,"status column: {'for_implementation': 4, 'fully_implemented': 7}; Part III: 7 of 11 fully implemented"
-2023,don-carlos,findings found,pass,"10, numbered 1-4, 6-11"
-2023,don-carlos,findings: COA's numbers run 1 to N,FAIL,"1-4, 6-11"
+2023,don-carlos,findings found,pass,"11, numbered 1-4, 6, 6-11"
+2023,don-carlos,findings: COA's numbers run 1 to N,FAIL,"1-4, 6, 6-11"
 2023,don-carlos,findings: Part II's pages in the table of contents,pass,31-74
 2023,don-carlos,findings: numbers match Word's,pass,all 4 Word list numbers agree
 2023,don-carlos,budget: page in the table of contents,pass,10-12

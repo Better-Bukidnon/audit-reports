@@ -27,6 +27,7 @@ appropriations the text of its report PDF, saved once beside each PDF by
 | [`data/phase1/finding-counts.csv`](../data/phase1/finding-counts.csv) | report | year, government, `findings` (the number we show), `numbers_as_printed`, `count_note` (empty unless COA's numbers don't run 1 to N), `numbered_after_findings` (numbers COA goes on to print on paragraphs with no recommendation), source |
 | [`data/phase1/disallowances.csv`](../data/phase1/disallowances.csv) | report | year, government, `disallowances`, `suspensions`, `charges` (the numbers we show, unsettled at December 31; empty where the report doesn't give one), each as printed, COA's `total_as_printed`, `funds` (filled only where COA gives the funds separately with no total), `note`, `quote` (COA's words under the heading, word for word), source ([below](#unsettled-disallowances)) |
 | [`data/phase1/disallowance-tables.csv`](../data/phase1/disallowance-tables.csv) | row of COA's table | year, government, `fund` (`all` unless COA splits by fund), `notice` (suspension, disallowance, charge or total), `label_as_printed`, `beginning`, `issued`, `settled`, `ending` as printed, `other_columns` (columns only some reports have), source. Only the table we cite; none where COA gives the balance in words |
+| [`data/phase1/continuations.csv`](../data/phase1/continuations.csv) | line that follows a quote | year, government, `section` (`finding` or `past_recommendations`), `number` (the finding's), `line`, `kind` (`item`, `text`, `header` or `row`), `label` (COA's list number), `cell_1` to `cell_8` as printed, source ([below](#what-coas-words-lead-into)) |
 | [`data/phase1/appropriations.csv`](../data/phase1/appropriations.csv) | report and fund | year, government, `fund` (General Fund, Special Education Fund, or COA's combined statement), `fund_as_printed`, `final_appropriations` and `obligations` (the numbers we show: the final budget for the current year and its obligations), `share_obligated` (our arithmetic), `current_from` (COA's row, COA's total, or our sum of its rows), then COA's current, continuing and total rows as printed (label, original, final, obligations), `note`, `correction_note` (empty unless corrected), source ([below](#appropriations-and-obligations)) |
 | [`data/phase1/appropriation-tables.csv`](../data/phase1/appropriation-tables.csv) | row of COA's statement | year, government, `fund`, `section` (current or continuing), `row` (`line`, or COA's `current`, `continuing` or `total` row), `label_as_printed`, `original`, `final`, `diff_original_final`, `actual`, `diff_final_actual` as printed (a blank cell is left blank), `read` (how the amounts were placed in their columns), source. The appropriations only, not the revenue |
 | [`data/phase1/checks.csv`](../data/phase1/checks.csv) | check | year, government, check, pass, FAIL or n/a (the check can't be run on that report), detail |
@@ -193,7 +194,7 @@ report.
 
 | | CY 2022 | CY 2023 | CY 2024 | CY 2025 |
 | --- | --- | --- | --- | --- |
-| Findings, all 23 reports | 307 | 349 | 332 | 310 |
+| Findings, all 23 reports | 307 | 350 | 332 | 310 |
 | Fewest | 7 (Cabanglasan) | 7 (Kalilangan) | 7 (Libona) | 7 (Libona) |
 | Most | 22 (province) | 26 (province) | 26 (San Fernando) | 25 (Lantapan, San Fernando) |
 
@@ -208,8 +209,8 @@ Surveyed in all 69 reports on 2026-11-07, before the rule was decided.
 - **A finding with several parts is one finding.** The parts are lettered or numbered inside
   it: a and b, A to G (province CY 2024, observation 7), I to IV, 1.1 and 1.2.
 - **Most numbers are Word list numbers**, which aren't in the file's text: Word works them out
-  when it shows the file. 54 Word reports use only list numbers, 1 only typed numbers, and 13
-  both. Of the 968 findings in Word reports, 849 have list numbers and 119 typed ones.
+  when it shows the file. 53 Word reports use only list numbers, 1 only typed numbers, and 14
+  both. Of the 969 findings in Word reports, 849 have list numbers and 120 typed ones.
 - **25 reports go on numbering after the last finding** (15 in CY 2022–2024, 10 in CY 2025), on paragraphs or headings with no
   recommendation: notes that taxes and GSIS, PhilHealth and Pag-IBIG contributions were
   remitted, on GAD, the Special Education Fund, the 20% development fund and the disaster
@@ -236,12 +237,13 @@ Surveyed in all 69 reports on 2026-11-07, before the rule was decided.
 
 - **No unnumbered section has a recommendation**, so counting numbered observations only
   leaves out no finding.
-- **Don Carlos CY 2023 skips 5.** A quoted list inside observation 4 (the copies of a bank
+- **Don Carlos CY 2023 skips 5 and uses 6 twice.** A quoted list inside observation 4 (the copies of a bank
   statement) ends with an automatically numbered "5. Quintuplicate - Provincial/City/Municipal
   Accountant", and the next observation carries on that list as "6. The Real Property Tax
-  (RPT) and Special Education Tax (SET) Receivable …". So the report has 10 findings numbered
-  1–4 and 6–11, and `count_note` says so. Its executive summary numbers the same finding 5.
-  Nothing is corrected: COA prints no count.
+  (RPT) and Special Education Tax (SET) Receivable …". The finding after it, on insurance and
+  fidelity bond premiums, has a typed "6" too. So the report has 11 findings numbered 1–4, 6
+  and 6–11, and `count_note` says so. We had missed the second 6 until 2026-12-30
+  ([Corrections](#corrections)).
 
 ### How the script finds them
 
@@ -252,9 +254,34 @@ Surveyed in all 69 reports on 2026-11-07, before the rule was decided.
    between each pair: a "Recommendation(s)" heading, or a paragraph beginning "We recommend
    …" or "It is recommended …". A list inside one observation never has one between its
    items. A repeated, skipped or restarted number is allowed at a cost, so COA's slips show in
-   the checks.
+   the checks. A bold paragraph that repeats the number of the finding before it, with a
+   recommendation between it and each neighbour, is a finding too (Don Carlos CY 2023's second
+   6; no other report has one).
 4. The last finding needs a recommendation of its own before Part II ends; a numbered note
    after it has none.
+5. The quote is the finding's opening paragraph. If that ends in a comma and the next one opens
+   in lower case, COA split the sentence, and the two are joined. Only Maramag CY 2022's
+   finding 7 does this; its quote was cut off until 2026-12-30.
+6. What that opening paragraph leads into goes in `continuations.csv`
+   ([below](#what-coas-words-lead-into)).
+
+### What COA's words lead into
+
+COA often ends a sentence with "as follows:" and goes on in a list or a table. Until
+2026-12-30 the site stopped at the colon. Every quote was then checked for this:
+
+| Section | What follows | What we show |
+| --- | --- | --- |
+| Findings | 9 opening paragraphs end in a colon: 5 lead into a numbered list and a closing sentence, 4 into a small table. 10 more have a second bold paragraph ("Moreover, …") | All of it, in `continuations.csv` |
+| Past recommendations | 28 reports have a table by year of report | The whole table, in `continuations.csv`. Libona CY 2025's last row, percentages with no label, is left out |
+| Past recommendations | 25 other quotes lead into a table of every recommendation, many pages long | A line saying that COA's list goes on in the report |
+| Disallowances | COA's table of notices | The table, from `disallowance-tables.csv`, wherever the report has one |
+
+Headings COA sets over several rows or columns are joined with a dash ("STATUS – Fully
+Implemented"). The site's build stops if a finding ends in a colon with nothing after it. In
+the 28 tables, each column adds up to COA's Total row, and the total and fully implemented
+counts we show are in it. The one exception is San Fernando CY 2025: its table gives 121
+recommendations, 11 of them reiterated in Part II, and COA's sentence counts the other 110.
 
 The script works out Word's list numbers itself, from the file's numbering definitions, the
 way Word does. On 2026-11-07 they were checked against Word with
@@ -778,6 +805,12 @@ the appendix's, and `correction_note` says why. The checks on the statement stay
 prints. A correction row for obligations is named `obligations_<fund>`
 (`obligations_general_fund`), and the script checks that the corrected figure sits in the
 report beside the same final budget.
+
+A mistake of ours in a quote goes in the same list, so that nothing changes silently. Its row is
+named `finding_<number>`, the note says the mistake was ours, and the script checks that the
+quote ends with the text in `printed`. A finding we had left out is named
+`finding_<number>_added`. So far there is one of each: Maramag CY 2022, finding 7, and Don
+Carlos CY 2023, the second finding 6 (both 2026-12-30).
 
 Where a count's words and figure disagree, the row holds the figure until a correction
 says which is right; there is a correction for each one.
