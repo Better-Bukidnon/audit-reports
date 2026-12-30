@@ -29,6 +29,9 @@ separate Executive Summary PDF and its page. The page is found in the PDF's text
 scripts/pdf_pages.py saves beside the PDF (<name>.pages.txt), and the check confirms the page
 shows the same amounts as the copy inside the Word report.
 
+findings.csv also has page_about, roughly the page each finding starts on, counted from the page
+breaks saved in the Word file; see about_pages().
+
 Most finding numbers are Word list numbers, which aren't in the file's text: Word works them
 out when it shows the file. This script works them out the same way (see list_info). Where
 scripts/word_list_numbers.ps1 has saved Word's own numbers beside a report
@@ -117,6 +120,7 @@ class Report:
     blocks: list[str | Table] = field(default_factory=list)  # top-level paragraphs and tables
     block_start: list[int] = field(default_factory=list)  # index in paragraphs where each block begins
     info: list[ParaInfo] = field(default_factory=list)  # list number and bold, one per paragraph
+    stored_page: list[int | None] = field(default_factory=list)  # see stored_pages(), one per paragraph
 
 
 def para_text(p: ET.Element) -> str:
@@ -151,6 +155,7 @@ def read_report(year: str, lgu: str, path: Path) -> Report:
     rep = Report(year, lgu, path)
     rep.paragraphs = [para_text(p) for p in body.iter(W + "p")]
     rep.info = list_info(z, body)
+    rep.stored_page = stored_pages(body)
     n = at = 0
     for el in body:
         if el.tag == W + "p":
@@ -169,6 +174,76 @@ def read_report(year: str, lgu: str, path: Path) -> Report:
             n += 1
         at += sum(1 for _ in el.iter(W + "p"))
     return rep
+
+
+MC_FALLBACK = "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"
+
+
+def stored_pages(body: ET.Element) -> list[int | None]:
+    """The printed page each paragraph starts on, counted from the page breaks Word stored when the
+    file was last saved (w:lastRenderedPageBreak), the breaks typed in it, and the page numbers its
+    sections start at. None inside a text box. Word stores no break where a page opens with an
+    empty paragraph, so the count can fall behind; about_pages() allows for that."""
+    paras = list(body.iter(W + "p"))
+    at = {id(p): i for i, p in enumerate(paras)}
+    pages: list[int | None] = [None] * len(paras)
+    sections = []
+    for s in body.iter(W + "sectPr"):
+        number = s.find(W + "pgNumType")
+        start = number.get(W + "start") if number is not None else None
+        sections.append((int(start) if start else None, _val(s, W + "type")))
+    page = (sections[0][0] if sections else None) or 1
+    fresh = True  # nothing on this page yet, so a stored break here is the one already counted
+    section = 0
+
+    def paragraph(p: ET.Element) -> None:
+        nonlocal page, fresh, section
+        first = None
+        before = p.find(f"{W}pPr/{W}pageBreakBefore")
+        if before is not None and before.get(W + "val") not in ("0", "false") and not fresh:
+            page, fresh = page + 1, True
+
+        def walk(e: ET.Element) -> None:
+            nonlocal page, fresh, first
+            for c in e:
+                if c.tag in (MC_FALLBACK, W + "txbxContent", W + "pPr", W + "del"):
+                    continue
+                if c.tag == W + "lastRenderedPageBreak":
+                    page, fresh = page + (not fresh), False
+                elif c.tag == W + "br" and c.get(W + "type") == "page":
+                    page, fresh = page + 1, True
+                elif c.tag == W + "t" and (c.text or "").strip():
+                    first, fresh = first or page, False
+                else:
+                    walk(c)
+
+        walk(p)
+        pages[at[id(p)]] = first or page
+        if p.find(f"{W}pPr/{W}sectPr") is not None:
+            section += 1
+            if section < len(sections) and sections[section][1] != "continuous":
+                start = sections[section][0]
+                page, fresh = page + 1 if start is None else start, True
+
+    def content(e: ET.Element) -> None:
+        nonlocal page, fresh
+        for c in e:
+            if c.tag == W + "p":
+                paragraph(c)
+            elif c.tag == W + "tbl":
+                for tr in c.findall(W + "tr"):
+                    # a row's cells start on the same page; the row ends where its longest cell does
+                    start = end = (page, fresh)
+                    for tc in tr.findall(W + "tc"):
+                        page, fresh = start
+                        content(tc)
+                        end = max(end, (page, fresh), key=lambda x: (x[0], not x[1]))
+                    page, fresh = end
+            elif c.tag in (W + "sdt", W + "sdtContent", W + "ins"):
+                content(c)
+
+    content(body)
+    return pages
 
 
 def find_reports() -> list[tuple[str, str, Path]]:
@@ -1212,6 +1287,53 @@ def table_lines(t: Table, first_row: int) -> list[dict]:
         heads.append(re.sub(r"(?i)recommen- dations", "Recommendations", " – ".join(parts.values())))
     lines = [("header", heads)] + [("row", r[:width]) for r in g[first_row:] if any(r)]
     return [{"kind": k} | {f"cell_{j}": c for j, c in enumerate(r, start=1)} for k, r in lines]
+
+
+ABOUT_WITHIN = 3  # pages; how far "around p. X" was from COA's own number at most (docs/phase1-data.md)
+
+
+def about_pages(rep: Report, found: list[Finding], p2pages: str) -> tuple[dict[int, int], list[tuple[str, int, int]]]:
+    """Roughly which page each finding starts on, by its paragraph index, and the same count for the
+    headings inside Part II that COA's table of contents gives a page for (name, COA's, ours).
+
+    Both are empty unless the stored count starts where the table of contents starts Part II and
+    ends within 3 pages past or 10 pages short of where it ends it. Part II usually ends with up to
+    2 pages without text; what is missing beyond that is spread evenly over the part."""
+    m = re.fullmatch(r"(\d+)-(\d+)", p2pages or "")
+    rng = part2_range(rep)
+    if not m or not rng or not found:
+        return {}, []
+    first, last = int(m[1]), int(m[2])
+    start = found[0].index
+    counted = [rep.stored_page[i] for i in range(start, rng[1]) if rep.paragraphs[i] and rep.stored_page[i]]
+    end = max(counted)
+    if rep.stored_page[start] not in (first, first + 1) or not -3 <= last - end <= 10:
+        return {}, []
+
+    def about(i: int) -> int:
+        p = rep.stored_page[i]
+        return min(last, p + round(max(last - end - 2, 0) * (p - first) / max(1, end - first)))
+
+    letters = lambda s: re.sub(r"[^a-z]", "", re.sub(r"^\s*(?:[A-Z]|[IVX]+|\d+)[.)]\s+", "", s).lower())
+    known = []
+    for name, pages in toc_entries(rep):
+        n = re.match(r"\d+", pages)
+        if not n or not first < int(n[0]) <= last:
+            continue
+        for i in range(start + 1, rng[1]):
+            text = rep.paragraphs[i]
+            if len(text) < 90 and len(letters(text)) >= 6 and letters(name).endswith(letters(text)):
+                if rep.stored_page[i]:
+                    known.append((name, int(n[0]), about(i)))
+                break
+    return {f.index: about(f.index) for f in found}, known
+
+
+def cited_pages(rep: Report) -> list[int]:
+    """The page each past finding starts on, where Part III's table cites it as "Pages 61-62"."""
+    rng = part2_range(rep)
+    cited = (re.fullmatch(r"Pages (\d+) ?- ?\d+", t) for t in rep.paragraphs[rng[1] if rng else 0:])
+    return [int(m[1]) for m in cited if m]
 
 
 def finding_continuation(rep: Report, f: Finding) -> list[dict]:
@@ -2663,6 +2785,7 @@ def main() -> int:
     appendix_notes = read_csv(OUT / "appendix-notes.csv")
     figure_notes = read_csv(OUT / "figure-notes.csv")
     appendix_read: dict[tuple[str, str, str], str] = {}  # (year, lgu, fund) -> the appendix check's detail
+    about_by: dict[tuple[str, str], list[int]] = {}  # (year, lgu) -> the page counted for each finding
     # The paragraphs of each report with a corrected obligations figure, to find its source in.
     budget_sources = {(c["year"], c["lgu_slug"]): [] for c in corrections if c["figure"].startswith("obligations_")}
 
@@ -2728,8 +2851,22 @@ def main() -> int:
         found, after = findings(rep)
         p2pages = toc_part2_pages(rep)
         where = {"part": "Part II", "toc_pages": p2pages}
+        about, known = about_pages(rep, found, p2pages)
+        if known:
+            check(year, lgu, "findings: page counts agree with the table of contents",
+                  all(abs(coa - ours) <= ABOUT_WITHIN for _, coa, ours in known),
+                  "; ".join(f"{name}: COA p. {coa}, counted {ours}" for name, coa, ours in known))
+        # Malaybalay's next report cites every CY 2022 finding by page, in order
+        last_year, cited = about_by.get((str(int(year) - 1), lgu)), cited_pages(rep)
+        if last_year and len(cited) >= len(last_year) and cited[0] == last_year[0]:
+            pairs = list(zip(cited, last_year))
+            check(str(int(year) - 1), lgu, "findings: page counts agree with the next report's",
+                  all(abs(coa - ours) <= ABOUT_WITHIN for coa, ours in pairs),
+                  "COA's/counted: " + ", ".join(f"{coa}/{ours}" for coa, ours in pairs))
+        about_by[(year, lgu)] = [about[f.index] for f in found if f.index in about]
         for f in found:
             finding_rows.append(base | where | {"number": f.number, "numbered": f.numbered, "observation": f.text,
+                                                "page_about": about.get(f.index, ""),
                                                 "item": f"Observation {f.number}"})
             for n, line in enumerate(finding_continuation(rep, f), start=1):
                 more_rows.append(base | where | {"item": f"Observation {f.number}", "section": "finding",
@@ -3058,7 +3195,7 @@ def main() -> int:
           + common[3:] + ["pdf_page"])
     finding_rows.sort(key=key)  # stable: each report's findings stay in COA's order
     write(OUT / "findings.csv", finding_rows,
-          common[:3] + ["number", "numbered", "observation"] + common[3:] + ["pdf_page"])
+          common[:3] + ["number", "numbered", "observation"] + common[3:] + ["page_about", "pdf_page"])
     more_rows.sort(key=lambda r: key(r) + (r["section"],))  # stable: COA's order
     write(OUT / "continuations.csv", more_rows,
           common[:3] + ["section", "number", "line", "kind", "label"] + [f"cell_{j}" for j in range(1, 9)]

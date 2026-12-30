@@ -23,7 +23,7 @@ appropriations the text of its report PDF, saved once beside each PDF by
 | [`data/phase1/verdicts.csv`](../data/phase1/verdicts.csv) | report | year, government, `verdict`, `opinion_quote` (COA's opinion paragraph, word for word), source |
 | [`data/phase1/figures.csv`](../data/phase1/figures.csv) | report and figure | year, government, `figure`, `label_as_printed`, `amount_as_printed`, `amount` (the number we show), `correction_note` (empty unless corrected), `next_report_amount` and `note` (empty unless COA's next report gives another figure for that year, [below](#the-same-figure-in-the-next-report)), source |
 | [`data/phase1/prior-recommendations.csv`](../data/phase1/prior-recommendations.csv) | report | year, government, `total` and `fully_implemented` (the numbers we show), the other statuses COA gives, `total_as_printed`, `fully_implemented_as_printed`, `stated_in`, `quote` (COA's sentence, word for word), `correction_note`, `note`, source ([below](#past-recommendations)) |
-| [`data/phase1/findings.csv`](../data/phase1/findings.csv) | finding | year, government, `number` (COA's), `numbered` (`Word list`, `typed`, or `PDF`), `observation` (the finding's opening paragraph, word for word), source ([below](#findings)) |
+| [`data/phase1/findings.csv`](../data/phase1/findings.csv) | finding | year, government, `number` (COA's), `numbered` (`Word list`, `typed`, or `PDF`), `observation` (the finding's opening paragraph, word for word), source, `page_about` (our count of the page it starts on, [below](#findings-pages)) |
 | [`data/phase1/finding-counts.csv`](../data/phase1/finding-counts.csv) | report | year, government, `findings` (the number we show), `numbers_as_printed`, `count_note` (empty unless COA's numbers don't run 1 to N), `numbered_after_findings` (numbers COA goes on to print on paragraphs with no recommendation), source |
 | [`data/phase1/disallowances.csv`](../data/phase1/disallowances.csv) | report | year, government, `disallowances`, `suspensions`, `charges` (the numbers we show, unsettled at December 31; empty where the report doesn't give one), each as printed, COA's `total_as_printed`, `funds` (filled only where COA gives the funds separately with no total), `note`, `quote` (COA's words under the heading, word for word), source ([below](#unsettled-disallowances)) |
 | [`data/phase1/disallowance-tables.csv`](../data/phase1/disallowance-tables.csv) | row of COA's table | year, government, `fund` (`all` unless COA splits by fund), `notice` (suspension, disallowance, charge or total), `label_as_printed`, `beginning`, `issued`, `settled`, `ending` as printed, `other_columns` (columns only some reports have), source. Only the table we cite; none where COA gives the balance in words |
@@ -335,6 +335,8 @@ finding's number.
 | Findings found | At least one numbered observation with a recommendation | |
 | COA's numbers run 1 to N | The numbers on the findings found | |
 | Part II's pages in the table of contents | | |
+| Page counts agree with the table of contents | Our count of the page of each heading inside Part II that COA's table of contents lists, against COA's: within 3 pages | No row: the report has no counted pages, or lists no such heading |
+| Page counts agree with the next report's | Malaybalay CY 2022: our count for each finding against the page the CY 2023 report cites for it: within 3 pages | No row: no other report cites pages this way |
 | Numbers match Word's | Each list number the script works out on a finding, against the one Word shows | Word's numbers aren't saved for the report, every number is typed, or the report is a PDF |
 
 One fails, Don Carlos CY 2023, above.
@@ -342,7 +344,33 @@ One fails, Don Carlos CY 2023, above.
 `toc_pages` is Part II's range in COA's table of contents: from the first page it gives under
 Part II to the last, or to the page before Part III where it gives only start pages
 (Malaybalay CY 2022 lists Financial Audit 61, Compliance Audit 110, Other Matters 183 and
-Part III 185, so 61–184). A finding gets its own page in Phase 2 ([plan D7](plan.md#open-decisions)).
+Part III 185, so 61–184).
+
+<a id="findings-pages"></a>
+
+### Which page a finding is on
+
+`page_about` is our count, not COA's number, and the site shows it as "around p. X"
+([plan D7](plan.md#open-decisions)). COA's Word files keep the page breaks from when they were
+last saved. The script counts those, the breaks typed in the file, and the page number each
+section starts at. Word saves no break where a page opens with an empty paragraph, so the
+count falls behind, by up to 7 pages near the end of a long Part II. The script therefore
+compares the last page it counts with the last page COA's table of contents gives Part II,
+allows 2 pages for blank or title pages, and spreads what is still missing evenly over the part.
+
+A report gets counted pages only if the first finding is counted on the first page of Part II
+or the next, and the last page counted is no more than 10 pages before or 3 pages after the end
+COA gives. 53 reports pass (699 findings). In the other 38 Word reports (580 findings) most
+files were saved with few or none of their page breaks, or the count doesn't fit; those findings show Part
+II's page range. Valencia CY 2023's 20 findings have their real PDF page.
+
+Checked on 2026-12-31 against the pages COA itself gives inside Part II of those 53 reports:
+
+- Malaybalay's CY 2023 report cites the pages of all 18 CY 2022 findings.
+- The tables of contents of 19 reports list 24 headings after the first finding.
+
+All 42 are within 3 pages of our count, and 40 within 2. The 2-page allowance was chosen
+by looking at pages like these, so this is not an independent test.
 
 ### What the count means
 

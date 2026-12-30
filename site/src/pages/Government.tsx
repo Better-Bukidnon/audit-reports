@@ -21,6 +21,7 @@ import { NotFound } from './NotFound';
 import {
   FIGURE_KEYS,
   type CoaTable,
+  type Finding,
   type Fund,
   type Government,
   type NoticeTable,
@@ -309,11 +310,23 @@ function PageLink({ t, source }: { t: T; source: Source }) {
   );
 }
 
+/** Where a finding is: its PDF page, our count of its page, or the pages of the part it is in. */
+function findingPage(t: T, f: Finding): string {
+  if (f.source.pdfPage) return t('pagePdf', { p: f.source.pdfPage });
+  if (f.pageAbout !== null) return t('pageAbout', { p: f.pageAbout });
+  return f.source.pages ? t('pageWithin', { p: pageRange(f.source.pages) }) : f.source.item;
+}
+
 function YearDetail({ gov, y }: { gov: Government; y: YearRecord }) {
   const t = useT();
   const year = y.year;
   const name = gov.name;
   const recs = y.priorRecs;
+  const pagesNote = y.findings.items.some((f) => f.pageAbout !== null)
+    ? 'findingsPagesAbout'
+    : y.findings.items.some((f) => !f.source.pdfPage)
+      ? 'findingsPagesWithin'
+      : null;
   const statuses = (
     [
       ['recs_partially', recs.partially],
@@ -350,20 +363,19 @@ function YearDetail({ gov, y }: { gov: Government; y: YearRecord }) {
           <p className={ui.muted}>{t('findingsNumberedAfter', { numbers: pageRange(y.findings.numberedAfter) })}</p>
         )}
         <SourceLine source={y.findings.source} year={year} name={name} what={t('secFindings')} />
+        {pagesNote && <p className="mt-2 text-[12.5px] text-ink-3">{t(pagesNote)}</p>}
         <ol className="mt-4">
           {/* COA can use a number twice, so the number alone is not a key. */}
           {y.findings.items.map((f, i) => (
             <li key={`${year}-${i}`} className="border-t border-rule-soft py-3.5">
               <p className="mb-1.5 text-[12.5px] text-ink-3">
                 <span className={ui.label}>{t('findingNo', { n: f.number })}</span>
-                {f.source.pdfPage && (
-                  <>
-                    {' · '}
-                    <a href={f.source.url} target="_blank" rel="noopener">
-                      {t('pagePdf', { p: f.source.pdfPage })}&nbsp;↗
-                    </a>
-                  </>
-                )}
+                {' · '}
+                <span lang="en">{f.source.part}</span>
+                {' · '}
+                <a href={f.source.url} target="_blank" rel="noopener" title={t('sourceTitle')}>
+                  {findingPage(t, f)}&nbsp;↗
+                </a>
                 {' · '}
                 <ErrorLink name={name} year={year} what={t('findingNo', { n: f.number })} />
               </p>

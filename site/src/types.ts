@@ -68,6 +68,16 @@ export type Figure = {
   source: Source;
 };
 
+export type Finding = {
+  /** COA's observation number. */
+  number: string;
+  text: string;
+  more: Continuation | null;
+  /** Our count of the page it starts on in a Word report, where the count can be checked. */
+  pageAbout: number | null;
+  source: Source;
+};
+
 export type Fund = {
   fund: string;
   fundAsPrinted: string;
@@ -127,7 +137,7 @@ export type YearRecord = {
     countNote: string | null;
     numberedAfter: string | null;
     source: Source;
-    items: { number: string; text: string; more: Continuation | null; source: Source }[];
+    items: Finding[];
   };
   disallowances: {
     disallowances: number | null;

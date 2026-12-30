@@ -7,7 +7,9 @@ Every page that shows a figure or a quote keeps these rules.
 1. **The COA report is the source.** Every figure and quote stores the report's URL and
    where in the report it came from, and the site links to both. For a Word report, that
    is the part and item (the statement, note or observation number), plus COA's page
-   number where the report's own table of contents gives it. For a PDF (executive
+   number where the report's own table of contents gives it. A finding's page is our own
+   count, so it always reads "around p. X"; where the count can't be checked, the finding
+   shows Part II's page range. For a PDF (executive
    summaries, errata, Valencia CY 2023), it is the PDF page. See
    [plan D7](plan.md#open-decisions).
 2. **Other sources are leads.** Wikidata figures and LGU action plans can point us to
